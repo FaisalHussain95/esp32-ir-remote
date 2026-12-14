@@ -104,6 +104,53 @@ VS1838B: OUT → **GPIO14**, VCC → 3.3 V, GND → GND. The firmware does not n
 
 ---
 
+## 🚧 Work in progress: standalone battery puck
+
+The current build is a dev board on a breadboard (see [Hardware](#hardware)). The next version is a small, battery-powered
+puck that covers a whole room with IR. Nothing below is final; it is the plan being worked on.
+
+### 1. Hardware selection
+
+| Status | Item | Current choice |
+|---|---|---|
+| 🟡 deciding | Board | **Seeed XIAO ESP32-S3 Plus** (tiny, built-in LiPo charger, ~14 µA deep sleep, 16 MB flash / 8 MB PSRAM), or keep the **ESP32-S3-DevKitC N16R8** with a hardware power switch |
+| 🟡 deciding | Power-off method | **Deep sleep** (wake on button), or **Pololu Mini Pushbutton Power Switch LV #2808** (true 0 µA off) |
+| ✅ chosen | IR LEDs | **5 × Vishay TSAL6400** 940 nm: 4 around the rim at 90° (tilted 15° up) + 1 pointing at the ceiling for wall/ceiling bounce |
+| ✅ chosen | LED driver | **AO3400A** logic-level N-MOSFET (replaces the 2N2222A), one resistor per LED (~300 mA peak each), **1000 µF** low-ESR capacitor |
+| ✅ chosen | Battery | 1S LiPo, 1000–2000 mAh (e.g. 503450). USB-C powered when plugged in |
+| ✅ chosen | Status LED | 1 × WS2812B RGB |
+| ✅ chosen | Button | 1 tactile button (BOOT/GPIO0 on dev boards) |
+| ⏳ later | IR receiver | VS1838B / TSOP38238, optional, for learning codes |
+
+Estimates still to confirm in testing: 10–15 m direct range, ~15 h of continuous Wi-Fi use on 1500 mAh, ≤ 70 g total.
+
+### 2. Firmware for the puck
+
+- [ ] Power manager: deep sleep or latch release, idle auto-off (off / 2 / 5 / 15 min), disabled on USB power
+- [ ] Keepalive: an open, focused web app tab keeps the box awake; "turning off in 30 s" warning
+- [ ] Battery level (ADC divider) shown in the top bar, low-battery warning
+- [ ] Status LED: blue = connecting, **green = web app ready**, amber blink = setup network, white flash = IR sent, red = low battery
+- [ ] Button: short press = wake / extend, hold 5 s = forget Wi-Fi and open setup network, hold 15 s = factory reset (remotes kept)
+- [ ] Carrier duty 33 % option for the multi-LED driver
+- [x] Wi-Fi fallback: setup network starts automatically if the saved Wi-Fi isn't found (already in the firmware)
+
+### 3. PCB design
+
+- [ ] Schematic: LED driver (AO3400A, 5 LEDs, resistors, 1000 µF), WS2812B, button, battery divider, optional power switch
+- [ ] Stage 1: hand-wired perfboard driver board (~20 × 30 mm) to validate range and current
+- [ ] Stage 2: small round KiCad PCB that fits the puck, with the XIAO soldered on and the rim LEDs on short leads
+- [ ] Range and bounce test results across a real room, then tune resistor values
+
+### 4. 3D enclosure
+
+- [x] Modeller brief: [docs/ENCLOSURE_PROMPT.md](docs/ENCLOSURE_PROMPT.md) (parametric puck, Ø 70–80 mm, base + top shell, wall mount)
+- [ ] Parametric model (Fusion 360 / Onshape / OpenSCAD) with STEP and STL files in `hardware/enclosure/`
+- [ ] Test prints in PETG; clear PETG disc for the top LED, light pipe for the status LED
+- [ ] IR window test (phone front camera, then a real range test against the AC)
+- [ ] Wall plate and desk stand variants
+
+---
+
 ## Flashing (first time)
 
 Download the latest **`ir-remote-esp32s3-<version>.factory.bin`** from the
