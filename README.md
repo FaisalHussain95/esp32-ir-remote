@@ -293,7 +293,12 @@ The full contract is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## License notes
 
-- This project's own code: license to be chosen by the owner (no `LICENSE` file yet).
+- This project's own code is licensed under the **[PolyForm Noncommercial License 1.0.0](LICENSE)**: free to use,
+  study, modify and share for any **non-commercial** purpose (personal use, research, education, hobby projects,
+  charities and similar). **Commercial use is not permitted** without a separate license from the author.
+  Anyone redistributing it must pass on the license and the `Required Notice` line at the top of `LICENSE`.
+  Note: this is a source-available license, not an OSI "open source" license, because of the non-commercial limit.
+- Third-party components keep their own licenses (below); the non-commercial limit applies only to this project's code.
 - **IRremoteESP8266** is licensed under **LGPL-2.1**. It is **not stored in this repository**. `tools/fetch_deps.sh`
   downloads the pinned upstream release at build time, and it is compiled as a separate component. If you
   distribute binaries, comply with LGPL-2.1, e.g. by pointing to the exact upstream source (tag `v2.9.0`, commit
