@@ -1,0 +1,30 @@
+menu "IR Remote"
+
+    config IR_TX_GPIO
+        int "IR transmitter GPIO (drives the 2N2222A base)"
+        default 4
+        range 0 48
+
+    config IR_RX_GPIO
+        int "IR receiver GPIO (VS1838B / TSOP38238 OUT, active low), -1 = no receiver"
+        default -1
+        range -1 48
+        help
+            Optional. Without a receiver, learn mode and syncing the AC state from
+            the original remote are disabled; presets and manual codes still work.
+            The board's receiver (if fitted) is wired to GPIO14.
+
+    config IR_CARRIER_HZ
+        int "IR carrier frequency (Hz)"
+        default 38000
+        range 30000 60000
+
+    config IR_DEFAULT_NAME
+        string "Default device / mDNS host name"
+        default "ir-remote"
+
+    config IR_FRIENDLY_NAME
+        string "Friendly name shown in the web UI"
+        default "IR Remote"
+
+endmenu

@@ -1,0 +1,174 @@
+name: build
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+env:
+  IDF_VERSION: v5.5.6
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Firmware version
+        id: ver
+        run: |
+          base="$(tr -d ' \r\n' < version.txt)"
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            ver="${GITHUB_REF_NAME#v}"
+          elif [[ "$GITHUB_EVENT_NAME" == "push" && "$GITHUB_REF" == "refs/heads/main" ]]; then
+            ver="${base}.${GITHUB_RUN_NUMBER}"
+          else
+            ver="${base}.${GITHUB_RUN_NUMBER}-dev"
+          fi
+          echo "version=$ver" >> "$GITHUB_OUTPUT"
+          echo "Firmware version: $ver"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Build web UI
+        working-directory: web
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          test -s ../main/web/index.html.gz
+
+      - name: Upload web UI (debug)
+        uses: actions/upload-artifact@v7
+        with:
+          name: web-ui
+          path: web/dist/index.html
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Fetch IRremoteESP8266
+        run: bash tools/fetch_deps.sh
+
+      - name: Build firmware (ESP-IDF ${{ env.IDF_VERSION }})
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: ${{ env.IDF_VERSION }}
+          target: esp32s3
+          path: '.'
+          extra_docker_args: -e FW_VERSION=${{ steps.ver.outputs.version }}
+          command: idf.py build && cd build && esptool.py --chip esp32s3 merge_bin -o ../factory.bin @flash_args
+
+      - name: Collect binaries
+        run: |
+          ver="${{ steps.ver.outputs.version }}"
+          mkdir -p dist
+          cp factory.bin "dist/ir-remote-esp32s3-${ver}.factory.bin"
+          cp build/ir-remote.bin "dist/ir-remote-esp32s3-${ver}.ota.bin"
+          ls -l dist
+          python3 - <<'EOF'
+          import os
+          size = os.path.getsize("build/ir-remote.bin")
+          print(f"App size: {size} bytes ({size * 100 // 0x300000}% of a 3 MB OTA slot)")
+          EOF
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v7
+        with:
+          name: firmware
+          path: dist/*.bin
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: firmware
+          path: dist
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            tag="$GITHUB_REF_NAME"
+          else
+            tag="v${VERSION}"
+          fi
+          gh release create "$tag" dist/*.bin \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "IR Remote $tag" \
+            --generate-notes
+
+  pages:
+    needs: build
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: firmware
+          path: dist
+
+      - name: Build ESP Web Tools installer
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          mkdir -p site
+          factory="ir-remote-esp32s3-${VERSION}.factory.bin"
+          cp "dist/${factory}" site/
+          cat > site/manifest.json <<EOF
+          {
+            "name": "IR Remote",
+            "version": "${VERSION}",
+            "new_install_prompt_erase": true,
+            "builds": [
+              {
+                "chipFamily": "ESP32-S3",
+                "improv": true,
+                "parts": [{ "path": "${factory}", "offset": 0 }]
+              }
+            ]
+          }
+          EOF
+          sed "s/@VERSION@/${VERSION}/g" tools/webinstall/index.html > site/index.html
+          ls -l site
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5

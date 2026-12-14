@@ -1,0 +1,14 @@
+build/
+managed_components/
+dependencies.lock
+sdkconfig
+sdkconfig.old
+*.bin
+dist/
+.vscode/
+.idea/
+.DS_Store
+components/irremoteesp8266/IRremoteESP8266/
+main/web/index.html.gz
+web/node_modules/
+web/dist/

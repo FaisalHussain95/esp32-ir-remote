@@ -1,0 +1,1562 @@
+{
+ "version": 1,
+ "devices": [
+  {
+   "category": "TV",
+   "brand": "Samsung",
+   "model": "Most Samsung TVs (2008+, IR remote BN59-xxxx)",
+   "protocol": "SAMSUNG",
+   "bits": 32,
+   "repeat": 0,
+   "confidence": "high",
+   "buttons": [
+    {
+     "name": "Power",
+     "value": "0xE0E040BF"
+    },
+    {
+     "name": "Power On",
+     "value": "0xE0E09966"
+    },
+    {
+     "name": "Power Off",
+     "value": "0xE0E019E6"
+    },
+    {
+     "name": "Vol+",
+     "value": "0xE0E0E01F"
+    },
+    {
+     "name": "Vol-",
+     "value": "0xE0E0D02F"
+    },
+    {
+     "name": "Mute",
+     "value": "0xE0E0F00F"
+    },
+    {
+     "name": "Ch+",
+     "value": "0xE0E048B7"
+    },
+    {
+     "name": "Ch-",
+     "value": "0xE0E008F7"
+    },
+    {
+     "name": "Source",
+     "value": "0xE0E0807F"
+    },
+    {
+     "name": "Up",
+     "value": "0xE0E006F9"
+    },
+    {
+     "name": "Down",
+     "value": "0xE0E08679"
+    },
+    {
+     "name": "Left",
+     "value": "0xE0E0A659"
+    },
+    {
+     "name": "Right",
+     "value": "0xE0E046B9"
+    },
+    {
+     "name": "OK",
+     "value": "0xE0E016E9"
+    },
+    {
+     "name": "Back",
+     "value": "0xE0E01AE5"
+    },
+    {
+     "name": "Exit",
+     "value": "0xE0E0B44B"
+    },
+    {
+     "name": "Home",
+     "value": "0xE0E09E61"
+    },
+    {
+     "name": "Menu",
+     "value": "0xE0E058A7"
+    },
+    {
+     "name": "Info",
+     "value": "0xE0E0F807"
+    },
+    {
+     "name": "Guide",
+     "value": "0xE0E0F20D"
+    },
+    {
+     "name": "Tools",
+     "value": "0xE0E0D22D"
+    },
+    {
+     "name": "0",
+     "value": "0xE0E08877"
+    },
+    {
+     "name": "1",
+     "value": "0xE0E020DF"
+    },
+    {
+     "name": "2",
+     "value": "0xE0E0A05F"
+    },
+    {
+     "name": "3",
+     "value": "0xE0E0609F"
+    },
+    {
+     "name": "4",
+     "value": "0xE0E010EF"
+    },
+    {
+     "name": "5",
+     "value": "0xE0E0906F"
+    },
+    {
+     "name": "6",
+     "value": "0xE0E050AF"
+    },
+    {
+     "name": "7",
+     "value": "0xE0E030CF"
+    },
+    {
+     "name": "8",
+     "value": "0xE0E0B04F"
+    },
+    {
+     "name": "9",
+     "value": "0xE0E0708F"
+    }
+   ]
+  },
+  {
+   "category": "TV",
+   "brand": "LG",
+   "model": "Most LG TVs (NEC remotes, incl. webOS standard IR remote)",
+   "protocol": "NEC",
+   "bits": 32,
+   "repeat": 0,
+   "confidence": "high",
+   "buttons": [
+    {
+     "name": "Power",
+     "value": "0x20DF10EF"
+    },
+    {
+     "name": "Power On",
+     "value": "0x20DF23DC"
+    },
+    {
+     "name": "Power Off",
+     "value": "0x20DFA35C"
+    },
+    {
+     "name": "Vol+",
+     "value": "0x20DF40BF"
+    },
+    {
+     "name": "Vol-",
+     "value": "0x20DFC03F"
+    },
+    {
+     "name": "Mute",
+     "value": "0x20DF906F"
+    },
+    {
+     "name": "Ch+",
+     "value": "0x20DF00FF"
+    },
+    {
+     "name": "Ch-",
+     "value": "0x20DF807F"
+    },
+    {
+     "name": "Input",
+     "value": "0x20DFD02F"
+    },
+    {
+     "name": "Up",
+     "value": "0x20DF02FD"
+    },
+    {
+     "name": "Down",
+     "value": "0x20DF827D"
+    },
+    {
+     "name": "Left",
+     "value": "0x20DFE01F"
+    },
+    {
+     "name": "Right",
+     "value": "0x20DF609F"
+    },
+    {
+     "name": "OK",
+     "value": "0x20DF22DD"
+    },
+    {
+     "name": "Back",
+     "value": "0x20DF14EB"
+    },
+    {
+     "name": "Exit",
+     "value": "0x20DFDA25"
+    },
+    {
+     "name": "Home",
+     "value": "0x20DF3EC1"
+    },
+    {
+     "name": "Menu",
+     "value": "0x20DFC23D"
+    },
+    {
+     "name": "Info",
+     "value": "0x20DF55AA"
+    },
+    {
+     "name": "0",
+     "value": "0x20DF08F7"
+    },
+    {
+     "name": "1",
+     "value": "0x20DF8877"
+    },
+    {
+     "name": "2",
+     "value": "0x20DF48B7"
+    },
+    {
+     "name": "3",
+     "value": "0x20DFC837"
+    },
+    {
+     "name": "4",
+     "value": "0x20DF28D7"
+    },
+    {
+     "name": "5",
+     "value": "0x20DFA857"
+    },
+    {
+     "name": "6",
+     "value": "0x20DF6897"
+    },
+    {
+     "name": "7",
+     "value": "0x20DFE817"
+    },
+    {
+     "name": "8",
+     "value": "0x20DF18E7"
+    },
+    {
+     "name": "9",
+     "value": "0x20DF9867"
+    }
+   ]
+  },
+  {
+   "category": "TV",
+   "brand": "Sony",
+   "model": "Sony Bravia / Trinitron TVs (SIRC 12-bit)",
+   "protocol": "SONY",
+   "bits": 12,
+   "repeat": 2,
+   "confidence": "high",
+   "buttons": [
+    {
+     "name": "Power",
+     "value": "0xA90"
+    },
+    {
+     "name": "Power On",
+     "value": "0x750"
+    },
+    {
+     "name": "Power Off",
+     "value": "0xF50"
+    },
+    {
+     "name": "Vol+",
+     "value": "0x490"
+    },
+    {
+     "name": "Vol-",
+     "value": "0xC90"
+    },
+    {
+     "name": "Mute",
+     "value": "0x290"
+    },
+    {
+     "name": "Ch+",
+     "value": "0x090"
+    },
+    {
+     "name": "Ch-",
+     "value": "0x890"
+    },
+    {
+     "name": "Input",
+     "value": "0xA50"
+    },
+    {
+     "name": "Up",
+     "value": "0x2F0"
+    },
+    {
+     "name": "Down",
+     "value": "0xAF0"
+    },
+    {
+     "name": "Left",
+     "value": "0x2D0"
+    },
+    {
+     "name": "Right",
+     "value": "0xCD0"
+    },
+    {
+     "name": "OK",
+     "value": "0xA70"
+    },
+    {
+     "name": "Home",
+     "value": "0x070"
+    },
+    {
+     "name": "0",
+     "value": "0x910"
+    },
+    {
+     "name": "1",
+     "value": "0x010"
+    },
+    {
+     "name": "2",
+     "value": "0x810"
+    },
+    {
+     "name": "3",
+     "value": "0x410"
+    },
+    {
+     "name": "4",
+     "value": "0xC10"
+    },
+    {
+     "name": "5",
+     "value": "0x210"
+    },
+    {
+     "name": "6",
+     "value": "0xA10"
+    },
+    {
+     "name": "7",
+     "value": "0x610"
+    },
+    {
+     "name": "8",
+     "value": "0xE10"
+    },
+    {
+     "name": "9",
+     "value": "0x110"
+    }
+   ]
+  },
+  {
+   "category": "TV",
+   "brand": "Panasonic",
+   "model": "Panasonic Viera TVs",
+   "protocol": "PANASONIC",
+   "bits": 48,
+   "repeat": 0,
+   "confidence": "high",
+   "buttons": [
+    {
+     "name": "Power",
+     "value": "0x40040100BCBD"
+    },
+    {
+     "name": "Vol+",
+     "value": "0x400401000405"
+    },
+    {
+     "name": "Vol-",
+     "value": "0x400401008485"
+    },
+    {
+     "name": "Mute",
+     "value": "0x400401004C4D"
+    },
+    {
+     "name": "Ch+",
+     "value": "0x400401002C2D"
+    },
+    {
+     "name": "Ch-",
+     "value": "0x40040100ACAD"
+    },
+    {
+     "name": "Input",
+     "value": "0x40040100A0A1"
+    }
+   ]
+  },
+  {
+   "category": "TV",
+   "brand": "Philips",
+   "model": "Older Philips TVs (RC-5 remotes)",
+   "protocol": "RC5",
+   "bits": 12,
+   "repeat": 0,
+   "confidence": "high",
+   "buttons": [
+    {
+     "name": "Power",
+     "value": "0x00C"
+    },
+    {
+     "name": "Mute",
+     "value": "0x00D"
+    },
+    {
+     "name": "Vol+",
+     "value": "0x010"
+    },
+    {
+     "name": "Vol-",
+     "value": "0x011"
+    },
+    {
+     "name": "Ch+",
+     "value": "0x020"
+    },
+    {
+     "name": "Ch-",
+     "value": "0x021"
+    },
+    {
+     "name": "0",
+     "value": "0x000"
+    },
+    {
+     "name": "1",
+     "value": "0x001"
+    },
+    {
+     "name": "2",
+     "value": "0x002"
+    },
+    {
+     "name": "3",
+     "value": "0x003"
+    },
+    {
+     "name": "4",
+     "value": "0x004"
+    },
+    {
+     "name": "5",
+     "value": "0x005"
+    },
+    {
+     "name": "6",
+     "value": "0x006"
+    },
+    {
+     "name": "7",
+     "value": "0x007"
+    },
+    {
+     "name": "8",
+     "value": "0x008"
+    },
+    {
+     "name": "9",
+     "value": "0x009"
+    }
+   ]
+  },
+  {
+   "category": "TV",
+   "brand": "Philips",
+   "model": "Philips TVs with RC-6 remotes (most 2005+)",
+   "protocol": "RC6",
+   "bits": 20,
+   "repeat": 0,
+   "confidence": "medium",
+   "buttons": [
+    {
+     "name": "Power",
+     "value": "0x0000C"
+    },
+    {
+     "name": "Mute",
+     "value": "0x0000D"
+    },
+    {
+     "name": "Vol+",
+     "value": "0x00010"
+    },
+    {
+     "name": "Vol-",
+     "value": "0x00011"
+    },
+    {
+     "name": "Ch+",
+     "value": "0x0004C"
+    },
+    {
+     "name": "Ch-",
+     "value": "0x0004D"
+    },
+    {
+     "name": "Source",
+     "value": "0x00038"
+    },
+    {
+     "name": "Up",
+     "value": "0x00058"
+    },
+    {
+     "name": "Down",
+     "value": "0x00059"
+    },
+    {
+     "name": "Left",
+     "value": "0x0005A"
+    },
+    {
+     "name": "Right",
+     "value": "0x0005B"
+    },
+    {
+     "name": "OK",
+     "value": "0x0005C"
+    },
+    {
+     "name": "Back",
+     "value": "0x0000A"
+    },
+    {
+     "name": "Home",
+     "value": "0x00054"
+    },
+    {
+     "name": "0",
+     "value": "0x00000"
+    },
+    {
+     "name": "1",
+     "value": "0x00001"
+    },
+    {
+     "name": "2",
+     "value": "0x00002"
+    },
+    {
+     "name": "3",
+     "value": "0x00003"
+    },
+    {
+     "name": "4",
+     "value": "0x00004"
+    },
+    {
+     "name": "5",
+     "value": "0x00005"
+    },
+    {
+     "name": "6",
+     "value": "0x00006"
+    },
+    {
+     "name": "7",
+     "value": "0x00007"
+    },
+    {
+     "name": "8",
+     "value": "0x00008"
+    },
+    {
+     "name": "9",
+     "value": "0x00009"
+    }
+   ]
+  },
+  {
+   "category": "TV",
+   "brand": "Toshiba",
+   "model": "Toshiba TVs (NEC remotes, CT-xxxx)",
+   "protocol": "NEC",
+   "bits": 32,
+   "repeat": 0,
+   "confidence": "medium",
+   "buttons": [
+    {
+     "name": "Power",
+     "value": "0x02FD48B7"
+    },
+    {
+     "name": "Vol+",
+     "value": "0x02FD58A7"
+    },
+    {
+     "name": "Vol-",
+     "value": "0x02FD7887"
+    },
+    {
+     "name": "Mute",
+     "value": "0x02FD08F7"
+    },
+    {
+     "name": "Ch+",
+     "value": "0x02FDD827"
+    },
+    {
+     "name": "Ch-",
+     "value": "0x02FDF807"
+    },
+    {
+     "name": "Input",
+     "value": "0x02FDF00F"
+    },
+    {
+     "name": "0",
+     "value": "0x02FD00FF"
+    },
+    {
+     "name": "1",
+     "value": "0x02FD807F"
+    },
+    {
+     "name": "2",
+     "value": "0x02FD40BF"
+    },
+    {
+     "name": "3",
+     "value": "0x02FDC03F"
+    },
+    {
+     "name": "4",
+     "value": "0x02FD20DF"
+    },
+    {
+     "name": "5",
+     "value": "0x02FDA05F"
+    },
+    {
+     "name": "6",
+     "value": "0x02FD609F"
+    },
+    {
+     "name": "7",
+     "value": "0x02FDE01F"
+    },
+    {
+     "name": "8",
+     "value": "0x02FD10EF"
+    },
+    {
+     "name": "9",
+     "value": "0x02FD906F"
+    }
+   ]
+  },
+  {
+   "category": "LED strip",
+   "brand": "Generic RGB LED strip",
+   "model": "24-key RGB remote (On/Off, R/G/B/W, Flash/Strobe/Fade/Smooth)",
+   "protocol": "NEC",
+   "bits": 32,
+   "repeat": 0,
+   "confidence": "medium",
+   "buttons": [
+    {
+     "name": "On",
+     "value": "0x00F7C03F"
+    },
+    {
+     "name": "Off",
+     "value": "0x00F740BF"
+    },
+    {
+     "name": "Brightness+",
+     "value": "0x00F700FF"
+    },
+    {
+     "name": "Brightness-",
+     "value": "0x00F7807F"
+    },
+    {
+     "name": "Red",
+     "value": "0x00F720DF"
+    },
+    {
+     "name": "Green",
+     "value": "0x00F7A05F"
+    },
+    {
+     "name": "Blue",
+     "value": "0x00F7609F"
+    },
+    {
+     "name": "White",
+     "value": "0x00F7E01F"
+    },
+    {
+     "name": "Flash",
+     "value": "0x00F7D02F"
+    },
+    {
+     "name": "Strobe",
+     "value": "0x00F7F00F"
+    },
+    {
+     "name": "Fade",
+     "value": "0x00F7C837"
+    },
+    {
+     "name": "Smooth",
+     "value": "0x00F7E817"
+    }
+   ]
+  },
+  {
+   "category": "LED strip",
+   "brand": "Generic RGB LED strip",
+   "model": "44-key RGB remote (with DIY/Jump/Fade keys)",
+   "protocol": "NEC",
+   "bits": 32,
+   "repeat": 0,
+   "confidence": "medium",
+   "buttons": [
+    {
+     "name": "Power",
+     "value": "0x00FF02FD"
+    },
+    {
+     "name": "Play/Pause",
+     "value": "0x00FF827D"
+    },
+    {
+     "name": "Brightness+",
+     "value": "0x00FF3AC5"
+    },
+    {
+     "name": "Brightness-",
+     "value": "0x00FFBA45"
+    },
+    {
+     "name": "Red",
+     "value": "0x00FF1AE5"
+    },
+    {
+     "name": "Green",
+     "value": "0x00FF9A65"
+    },
+    {
+     "name": "Blue",
+     "value": "0x00FFA25D"
+    },
+    {
+     "name": "White",
+     "value": "0x00FF22DD"
+    }
+   ]
+  }
+ ],
+ "ac_brands": [
+  {
+   "brand": "Dawlance",
+   "protocol": "TCL112AC",
+   "model": null,
+   "note": "Mega T3 inverter, tested by the owner. Most Dawlance inverter ACs use this TCL protocol"
+  },
+  {
+   "brand": "Dawlance (alt. remote)",
+   "protocol": "COOLIX",
+   "model": null,
+   "note": "some older/non-inverter Dawlance models; unverified, try the Find my AC wizard"
+  },
+  {
+   "brand": "Haier",
+   "protocol": "HAIER_AC_YRW02",
+   "model": null,
+   "note": "YR-W02 style remotes (most Haier split inverters, e.g. HSU-09HMC203)"
+  },
+  {
+   "brand": "Haier (V9014557 remote)",
+   "protocol": "HAIER_AC176",
+   "model": "V9014557-A",
+   "note": "newer Haier remotes V9014557 M47 8D; try model V9014557-B if A does not respond"
+  },
+  {
+   "brand": "Haier (KFR-26GW)",
+   "protocol": "HAIER_AC160",
+   "model": null,
+   "note": "Haier KFR-26GW/83@UI-Ge and similar"
+  },
+  {
+   "brand": "Haier (HSU07-HEA03 remote)",
+   "protocol": "HAIER_AC",
+   "model": null,
+   "note": "older Haier remotes HSU07-HEA03"
+  },
+  {
+   "brand": "Gree",
+   "protocol": "GREE",
+   "model": null,
+   "note": "most Gree splits (YAA1FBF, YB1F2F, YAN1F1 remotes)"
+  },
+  {
+   "brand": "Gree (YAW1F remote)",
+   "protocol": "GREE",
+   "model": "YAW1F",
+   "note": "Gree remotes labelled YAW1F"
+  },
+  {
+   "brand": "Gree (YBOFB remote)",
+   "protocol": "GREE",
+   "model": "YBOFB",
+   "note": "Gree/Green remotes labelled YBOFB / YBOFB2"
+  },
+  {
+   "brand": "Gree (YX1FSF remote)",
+   "protocol": "GREE",
+   "model": "YX1FSF",
+   "note": "Gree YX1F2F / YX1FSF remotes, Soleus Air window units"
+  },
+  {
+   "brand": "Gree (YAP0F remote)",
+   "protocol": "KELVINATOR",
+   "model": null,
+   "note": "Gree YAPOF3 / YAP0F8 / YAP2F remotes"
+  },
+  {
+   "brand": "TCL",
+   "protocol": "TCL112AC",
+   "model": "TAC09CHSD",
+   "note": "TCL TAC-09CHSD and most TCL splits"
+  },
+  {
+   "brand": "Orient",
+   "protocol": "GREE",
+   "model": null,
+   "note": "unverified: no library entry for this brand; this is the most likely OEM protocol, try the Find my AC wizard"
+  },
+  {
+   "brand": "PEL",
+   "protocol": "GREE",
+   "model": null,
+   "note": "unverified: no library entry for this brand; this is the most likely OEM protocol, try the Find my AC wizard"
+  },
+  {
+   "brand": "Kenwood",
+   "protocol": "GREE",
+   "model": null,
+   "note": "unverified: no library entry for this brand; this is the most likely OEM protocol, try the Find my AC wizard"
+  },
+  {
+   "brand": "Changhong Ruba",
+   "protocol": "COOLIX",
+   "model": null,
+   "note": "unverified: no library entry for this brand; this is the most likely OEM protocol, try the Find my AC wizard"
+  },
+  {
+   "brand": "Ecostar",
+   "protocol": "TCL112AC",
+   "model": null,
+   "note": "unverified: no library entry for this brand; this is the most likely OEM protocol, try the Find my AC wizard"
+  },
+  {
+   "brand": "Hisense",
+   "protocol": "KELON",
+   "model": null,
+   "note": "unverified: no library entry for this brand; this is the most likely OEM protocol, try the Find my AC wizard (Kelon is a Hisense brand; newer Hisense remotes use KELON168, which the AC engine cannot send yet)"
+  },
+  {
+   "brand": "Kelon",
+   "protocol": "KELON",
+   "model": null,
+   "note": "Kelon ON/OFF 9000-12000"
+  },
+  {
+   "brand": "Mitsubishi Electric",
+   "protocol": "MITSUBISHI_AC",
+   "model": null,
+   "note": "MSZ-GV/SF/ZW/FH series, SG15D / RH151 remotes"
+  },
+  {
+   "brand": "Mitsubishi Electric (KPOA remote)",
+   "protocol": "MITSUBISHI112",
+   "model": null,
+   "note": "MSH-A24WV / MUH-A24WV"
+  },
+  {
+   "brand": "Mitsubishi Electric (ducted)",
+   "protocol": "MITSUBISHI136",
+   "model": null,
+   "note": "PEAD-RP71JAA ducted, PAR-FA32MA remote"
+  },
+  {
+   "brand": "Mitsubishi Heavy Industries",
+   "protocol": "MITSUBISHI_HEAVY_152",
+   "model": null,
+   "note": "SRKxxZM-S / SRKxxZMXA-S, RLA502A700B remote"
+  },
+  {
+   "brand": "Mitsubishi Heavy Industries (88-bit)",
+   "protocol": "MITSUBISHI_HEAVY_88",
+   "model": null,
+   "note": "SRKxxZJ-S, RKX502A001C remote"
+  },
+  {
+   "brand": "Panasonic",
+   "protocol": "PANASONIC_AC",
+   "model": "CKP",
+   "note": "CKP series, e.g. CS-ME10CKPG (A75C2311 remote)"
+  },
+  {
+   "brand": "Panasonic (DKE/PKR)",
+   "protocol": "PANASONIC_AC",
+   "model": "DKE",
+   "note": "DKE / DKW / PKR series (A75C2616, A75C3704, PN1122V remotes)"
+  },
+  {
+   "brand": "Panasonic (JKE)",
+   "protocol": "PANASONIC_AC",
+   "model": "JKE",
+   "note": "JKE series, e.g. CS-YW9MKD (A75C3747 remote)"
+  },
+  {
+   "brand": "Panasonic (NKE)",
+   "protocol": "PANASONIC_AC",
+   "model": "NKE",
+   "note": "NKE series"
+  },
+  {
+   "brand": "Panasonic (RKR)",
+   "protocol": "PANASONIC_AC",
+   "model": "RKR",
+   "note": "RKR series, e.g. CS-Z9RKR (A75C4762 remote)"
+  },
+  {
+   "brand": "Panasonic (LKE)",
+   "protocol": "PANASONIC_AC",
+   "model": "LKE",
+   "note": "LKE series"
+  },
+  {
+   "brand": "Panasonic (32-bit)",
+   "protocol": "PANASONIC_AC32",
+   "model": null,
+   "note": "CS-E9CKP series, A75C2295 remote"
+  },
+  {
+   "brand": "Samsung",
+   "protocol": "SAMSUNG_AC",
+   "model": null,
+   "note": "AR09/AR12 series split ACs"
+  },
+  {
+   "brand": "LG",
+   "protocol": "LG2",
+   "model": "AKB74955603",
+   "note": "most recent LG inverters (AKB74955603 / AKB73315611 remotes)"
+  },
+  {
+   "brand": "LG (AKB73757604 remote)",
+   "protocol": "LG2",
+   "model": "AKB73757604",
+   "note": "LG A4UW30GFA2 / AMNW24GTPA1"
+  },
+  {
+   "brand": "LG (AKB75215403 remote)",
+   "protocol": "LG2",
+   "model": "AKB75215403",
+   "note": "LG AKB75215403 remote"
+  },
+  {
+   "brand": "LG (older, 6711A20083V)",
+   "protocol": "LG",
+   "model": "LG6711A20083V",
+   "note": "older LG remotes 6711A20083V / TS-H122ERM1"
+  },
+  {
+   "brand": "General Electric",
+   "protocol": "LG",
+   "model": "GE6711AR2853M",
+   "note": "GE AG1BH09AW101, 6711AR2853M remote"
+  },
+  {
+   "brand": "Daikin",
+   "protocol": "DAIKIN",
+   "model": null,
+   "note": "ARC433 / ARC466A12 / ARC443A5 remotes, FTXM-M"
+  },
+  {
+   "brand": "Daikin (ARC477A1)",
+   "protocol": "DAIKIN2",
+   "model": null,
+   "note": "FTXZ series"
+  },
+  {
+   "brand": "Daikin (ARC433B69 / ARC484A4)",
+   "protocol": "DAIKIN216",
+   "model": null,
+   "note": "FTQ60TV16U2"
+  },
+  {
+   "brand": "Daikin (ARC423A5)",
+   "protocol": "DAIKIN160",
+   "model": null,
+   "note": "FTE12HV2S"
+  },
+  {
+   "brand": "Daikin (ARC480A5)",
+   "protocol": "DAIKIN152",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Daikin (BRC4C15x)",
+   "protocol": "DAIKIN176",
+   "model": null,
+   "note": "FFQ35B8V1B ceiling cassette"
+  },
+  {
+   "brand": "Daikin (BRC52B63)",
+   "protocol": "DAIKIN128",
+   "model": null,
+   "note": "17 Series FTXB"
+  },
+  {
+   "brand": "Daikin (DGS01)",
+   "protocol": "DAIKIN64",
+   "model": null,
+   "note": "FFN-C/FCN-F series, FTWX35AXV1"
+  },
+  {
+   "brand": "Daikin (ARC466A67 / ARC466A58)",
+   "protocol": "DAIKIN312",
+   "model": null,
+   "note": "FTXM20R5V1B"
+  },
+  {
+   "brand": "Midea",
+   "protocol": "MIDEA",
+   "model": null,
+   "note": "Midea 48-bit remotes (RG57 / RG66 series)"
+  },
+  {
+   "brand": "Midea (COOLIX remote)",
+   "protocol": "COOLIX",
+   "model": null,
+   "note": "Midea RG52D/BGE remote, MS12FU, MSABAU"
+  },
+  {
+   "brand": "Comfee",
+   "protocol": "MIDEA",
+   "model": null,
+   "note": "Midea brand; if no response try COOLIX"
+  },
+  {
+   "brand": "Pioneer System",
+   "protocol": "MIDEA",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "MrCool",
+   "protocol": "MIDEA",
+   "model": null,
+   "note": "RG57A6/BGEFU1 remote"
+  },
+  {
+   "brand": "Lennox",
+   "protocol": "MIDEA",
+   "model": null,
+   "note": "MWMA/MCFA/MMDA and other split series"
+  },
+  {
+   "brand": "Keystone",
+   "protocol": "MIDEA",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Danby",
+   "protocol": "MIDEA",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Kaysun",
+   "protocol": "MIDEA",
+   "model": null,
+   "note": "if no response try COOLIX"
+  },
+  {
+   "brand": "Beko",
+   "protocol": "COOLIX",
+   "model": null,
+   "note": "BINR 070/071, RG57K7 remote"
+  },
+  {
+   "brand": "Tokio",
+   "protocol": "COOLIX",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Kastron",
+   "protocol": "COOLIX",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Fisher",
+   "protocol": "COOLIX",
+   "model": null,
+   "note": "R51L1/BGE remote"
+  },
+  {
+   "brand": "Toshiba",
+   "protocol": "TOSHIBA_AC",
+   "model": null,
+   "note": "most Toshiba splits (WH-TA04NE, WC-L03SE, WH-UB03NJ remotes)"
+  },
+  {
+   "brand": "Toshiba (COOLIX remote)",
+   "protocol": "COOLIX",
+   "model": null,
+   "note": "RAS-M10YKV-E, WH-E1YE remote"
+  },
+  {
+   "brand": "Carrier",
+   "protocol": "TOSHIBA_AC",
+   "model": null,
+   "note": "Carrier 42NQV / 38NYV series"
+  },
+  {
+   "brand": "Carrier (64-bit)",
+   "protocol": "CARRIER_AC64",
+   "model": null,
+   "note": "Carrier/Surrey inverters; try the wizard if unsure"
+  },
+  {
+   "brand": "Fujitsu",
+   "protocol": "FUJITSU_AC",
+   "model": "ARRAH2E",
+   "note": "AR-RAH2E / AR-RCE1E / AR-RAE1E remotes"
+  },
+  {
+   "brand": "Fujitsu (AR-REB1E)",
+   "protocol": "FUJITSU_AC",
+   "model": "ARREB1E",
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Fujitsu (AR-DB1 / AR-DL10)",
+   "protocol": "FUJITSU_AC",
+   "model": "ARDB1",
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Fujitsu (AR-JW2)",
+   "protocol": "FUJITSU_AC",
+   "model": "ARJW2",
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Fujitsu (AR-RY4)",
+   "protocol": "FUJITSU_AC",
+   "model": "ARRY4",
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Fujitsu (AR-REW4E)",
+   "protocol": "FUJITSU_AC",
+   "model": "ARREW4E",
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "O General",
+   "protocol": "FUJITSU_AC",
+   "model": "ARRAH2E",
+   "note": "AR-RCL1E remote"
+  },
+  {
+   "brand": "Hitachi",
+   "protocol": "HITACHI_AC",
+   "model": null,
+   "note": "RAS-35THA6 remote"
+  },
+  {
+   "brand": "Hitachi (R-LT0541-HTA)",
+   "protocol": "HITACHI_AC1",
+   "model": "R-LT0541-HTA-A",
+   "note": "try model R-LT0541-HTA-B if A does not respond"
+  },
+  {
+   "brand": "Hitachi (RAR-8P2)",
+   "protocol": "HITACHI_AC424",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Hitachi (RF11T1 / RF07T4)",
+   "protocol": "HITACHI_AC344",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Hitachi (RAR-2P2)",
+   "protocol": "HITACHI_AC264",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Hitachi (RAR-3U3)",
+   "protocol": "HITACHI_AC296",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Sharp",
+   "protocol": "SHARP_AC",
+   "model": "A907",
+   "note": "CRMC-A907 / A950 remotes"
+  },
+  {
+   "brand": "Sharp (A903)",
+   "protocol": "SHARP_AC",
+   "model": "A903",
+   "note": "CRMC-A903 / 820 / A863 remotes"
+  },
+  {
+   "brand": "Sharp (A705)",
+   "protocol": "SHARP_AC",
+   "model": "A705",
+   "note": "CRMC-A705 remote"
+  },
+  {
+   "brand": "Sharp (YB1FA)",
+   "protocol": "KELVINATOR",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Whirlpool",
+   "protocol": "WHIRLPOOL_AC",
+   "model": "DG11J13A",
+   "note": "DG11J1-3A / DG11J1-04 remotes"
+  },
+  {
+   "brand": "Whirlpool (DG11J1-91)",
+   "protocol": "WHIRLPOOL_AC",
+   "model": "DG11J191",
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Voltas",
+   "protocol": "VOLTAS",
+   "model": "122LZF",
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "AUX",
+   "protocol": "ELECTRA_AC",
+   "model": null,
+   "note": "YKR-T/011 remote"
+  },
+  {
+   "brand": "Electra",
+   "protocol": "ELECTRA_AC",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Electrolux",
+   "protocol": "ELECTRA_AC",
+   "model": null,
+   "note": "YKR-H/531E; EACM CL/N3 series uses TCL112AC"
+  },
+  {
+   "brand": "Frigidaire",
+   "protocol": "ELECTRA_AC",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "AEG",
+   "protocol": "ELECTRA_AC",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Centek",
+   "protocol": "ELECTRA_AC",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Subtropic",
+   "protocol": "ELECTRA_AC",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Delonghi",
+   "protocol": "DELONGHI_AC",
+   "model": null,
+   "note": "PAC A95; Pinguino PAC EM82/EM90 use ELECTRA_AC"
+  },
+  {
+   "brand": "Daewoo",
+   "protocol": "TCL112AC",
+   "model": null,
+   "note": "GYKQ-52E remote"
+  },
+  {
+   "brand": "Leberg",
+   "protocol": "TCL112AC",
+   "model": "TAC09CHSD",
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Teknopoint",
+   "protocol": "TCL112AC",
+   "model": "GZ055BE1",
+   "note": "GZ-055B-E1 remote"
+  },
+  {
+   "brand": "Kelvinator",
+   "protocol": "KELVINATOR",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Cooper & Hunter",
+   "protocol": "GREE",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Amana",
+   "protocol": "GREE",
+   "model": "YX1FSF",
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "RusClimate",
+   "protocol": "GREE",
+   "model": "YAW1F",
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "EKOKAI",
+   "protocol": "GREE",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Vailland",
+   "protocol": "GREE",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Ultimate",
+   "protocol": "GREE",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Mirage",
+   "protocol": "MIRAGE",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Maxell",
+   "protocol": "MIRAGE",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Tronitechnik",
+   "protocol": "MIRAGE",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Neoclima",
+   "protocol": "NEOCLIMA",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Soleus Air",
+   "protocol": "NEOCLIMA",
+   "model": null,
+   "note": "window units with YX1FSF remote use GREE"
+  },
+  {
+   "brand": "Mabe",
+   "protocol": "HAIER_AC176",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Daichi",
+   "protocol": "HAIER_AC176",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Bosch",
+   "protocol": "BOSCH144",
+   "model": null,
+   "note": "CL3000i; other Bosch models may use COOLIX"
+  },
+  {
+   "brand": "Durastar",
+   "protocol": "BOSCH144",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Sanyo",
+   "protocol": "SANYO_AC",
+   "model": null,
+   "note": "RCS-2HS4E / RCS-2S4E remotes"
+  },
+  {
+   "brand": "Sanyo (88-bit)",
+   "protocol": "SANYO_AC88",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Trotec",
+   "protocol": "TROTEC",
+   "model": null,
+   "note": "PAC 3200; PAC 2100 X / 3900 X use MIDEA"
+  },
+  {
+   "brand": "Trotec (PAC 3550)",
+   "protocol": "TROTEC_3550",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Duux",
+   "protocol": "TROTEC",
+   "model": null,
+   "note": "Blizzard Smart 10K"
+  },
+  {
+   "brand": "Vestel",
+   "protocol": "VESTEL_AC",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "York",
+   "protocol": "YORK",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Alaska",
+   "protocol": "TECO",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Corona",
+   "protocol": "CORONA_AC",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Airton",
+   "protocol": "AIRTON",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Airwell",
+   "protocol": "AIRWELL",
+   "model": null,
+   "note": "RC04/RC08W; RC08B uses COOLIX"
+  },
+  {
+   "brand": "Amcor",
+   "protocol": "AMCOR",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Argo",
+   "protocol": "ARGO",
+   "model": "WREM2",
+   "note": "Ulisse 13 DCI; Ulisse Eco uses model WREM3"
+  },
+  {
+   "brand": "EcoClim",
+   "protocol": "ECOCLIM",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Eurom",
+   "protocol": "EUROM",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Goodweather",
+   "protocol": "GOODWEATHER",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Rhoss",
+   "protocol": "RHOSS",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Technibel",
+   "protocol": "TECHNIBEL_AC",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Transcold",
+   "protocol": "TRANSCOLD",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  },
+  {
+   "brand": "Truma",
+   "protocol": "TRUMA",
+   "model": null,
+   "note": "listed in the IRremoteESP8266 protocol docs"
+  }
+ ]
+}

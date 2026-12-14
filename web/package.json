@@ -1,0 +1,23 @@
+{
+  "name": "ir-remote-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Web UI for the ESP32-S3 IR remote (built into main/web/index.html.gz)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node scripts/gzip.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "preact": "11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "2.10.6",
+    "vite": "8.4.3",
+    "vite-plugin-singlefile": "2.3.4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

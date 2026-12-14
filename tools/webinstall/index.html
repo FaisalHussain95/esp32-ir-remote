@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IR Remote installer</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; max-width: 40rem;
+           margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    h1 { margin-bottom: .25rem; }
+    .muted { opacity: .7; }
+    ol li { margin: .4rem 0; }
+    esp-web-install-button { display: block; margin: 1.5rem 0; }
+    code { font-size: .95em; }
+  </style>
+</head>
+<body>
+  <h1>IR Remote</h1>
+  <p class="muted">ESP32-S3 Wi-Fi IR remote for any air conditioner and any TV. Firmware @VERSION@.</p>
+
+  <esp-web-install-button manifest="manifest.json">
+    <span slot="unsupported">Your browser can't flash devices. Use Chrome or Edge on a desktop computer.</span>
+    <span slot="not-allowed">Flashing needs a secure (https) page.</span>
+  </esp-web-install-button>
+
+  <ol>
+    <li>Connect the ESP32-S3 board with a USB cable (use the <b>UART</b> port of the DevKitC).</li>
+    <li>Click <b>Connect</b>, pick the serial port and choose <b>Install IR Remote</b>.</li>
+    <li>After flashing, enter your Wi-Fi name and password when asked.</li>
+    <li>Open <code>http://ir-remote.local/</code> (or the IP shown) on your phone.</li>
+  </ol>
+  <p class="muted">No Wi-Fi details entered? The device opens a setup network
+    <code>ir-remote-XXXX</code>; join it and the setup page opens by itself.</p>
+  <p class="muted">Later updates can be installed from the device's web page (OTA) with the
+    <code>.ota.bin</code> file from the GitHub release.</p>
+</body>
+</html>
