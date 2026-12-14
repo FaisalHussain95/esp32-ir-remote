@@ -113,8 +113,8 @@ puck that covers a whole room with IR. Nothing below is final; it is the plan be
 
 | Status | Item | Current choice |
 |---|---|---|
-| 🟡 deciding | Board | **Seeed XIAO ESP32-S3 Plus** (tiny, built-in LiPo charger, ~14 µA deep sleep, 16 MB flash / 8 MB PSRAM), or keep the **ESP32-S3-DevKitC N16R8** with a hardware power switch |
-| 🟡 deciding | Power-off method | **Deep sleep** (wake on button), or **Pololu Mini Pushbutton Power Switch LV #2808** (true 0 µA off) |
+| 🟡 deciding | Board | **Seeed XIAO ESP32-C3** (built-in LiPo charger, external antenna, 4 MB, no PSRAM, ~500 codes) or **XIAO ESP32-S3 Plus** (16 MB / 8 MB PSRAM, 1000 codes). C3 SuperMini only with an extra charger module |
+| ✅ chosen | Power-off method | **MOSFET soft-latch, fully off (0 µA)**: button powers on, a GPIO holds power, firmware releases it to turn off (Pololu Mini Pushbutton Power Switch LV #2808 or a DIY P-MOSFET latch) |
 | ✅ chosen | IR LEDs | **5 × Vishay TSAL6400** 940 nm: 4 around the rim at 90° (tilted 15° up) + 1 pointing at the ceiling for wall/ceiling bounce |
 | ✅ chosen | LED driver | **AO3400A** logic-level N-MOSFET (replaces the 2N2222A), one resistor per LED (~300 mA peak each), **1000 µF** low-ESR capacitor |
 | ✅ chosen | Battery | 1S LiPo, 1000–2000 mAh (e.g. 503450). USB-C powered when plugged in |
@@ -126,7 +126,10 @@ Estimates still to confirm in testing: 10–15 m direct range, ~15 h of continuo
 
 ### 2. Firmware for the puck
 
-- [ ] Power manager: deep sleep or latch release, idle auto-off (off / 2 / 5 / 15 min), disabled on USB power
+- [ ] Power manager: hold the latch GPIO as early as possible at boot, release it to power off; idle auto-off
+  (off / 2 / 5 / 15 min); stay on while USB is plugged in (the battery only charges while the latch is on)
+- [ ] Fast boot: reuse the last Wi-Fi channel/BSSID so the web app is reachable a few seconds after pressing the button
+- [ ] Timers while off: sleep/off timers use the AC's own built-in timer command where the protocol has one
 - [ ] Keepalive: an open, focused web app tab keeps the box awake; "turning off in 30 s" warning
 - [ ] Battery level (ADC divider) shown in the top bar, low-battery warning
 - [ ] Status LED: blue = connecting, **green = web app ready**, amber blink = setup network, white flash = IR sent, red = low battery
@@ -136,7 +139,7 @@ Estimates still to confirm in testing: 10–15 m direct range, ~15 h of continuo
 
 ### 3. PCB design
 
-- [ ] Schematic: LED driver (AO3400A, 5 LEDs, resistors, 1000 µF), WS2812B, button, battery divider, optional power switch
+- [ ] Schematic: LED driver (AO3400A, 5 LEDs, resistors, 1000 µF), WS2812B, button, battery divider, MOSFET power latch
 - [ ] Stage 1: hand-wired perfboard driver board (~20 × 30 mm) to validate range and current
 - [ ] Stage 2: small round KiCad PCB that fits the puck, with the XIAO soldered on and the rim LEDs on short leads
 - [ ] Range and bounce test results across a real room, then tune resistor values
