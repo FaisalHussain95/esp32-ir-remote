@@ -13,3 +13,4 @@ const gz = gzipSync(html, { level: constants.Z_BEST_COMPRESSION });
 mkdirSync(dirname(dst), { recursive: true });
 writeFileSync(dst, gz);
 console.log(`gzip: ${src} ${html.length} B -> ${dst} ${gz.length} B`);
+if (gz.length > 40 * 1024) console.warn(`warning: web UI is ${(gz.length / 1024).toFixed(1)} KB gzipped (budget 40 KB)`);

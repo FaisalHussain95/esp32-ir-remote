@@ -1,0 +1,303 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-14T19:55:00Z"
+ },
+ "title": "IR Remote",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 920,
+   "title": "Climate · Cool (interactive)",
+   "is_interactive": true
+  },
+  "ClimateOff.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 920,
+   "title": "Climate · AC off"
+  },
+  "ClimateHeat.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 920,
+   "title": "Climate · Heat with sleep timer"
+  },
+  "ClimateLight.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 920,
+   "title": "Climate · light theme"
+  },
+  "EmptyClimate.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Empty state · no AC yet"
+  },
+  "Tablet.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 1180,
+   "h": 820,
+   "title": "Climate · tablet landscape"
+  },
+  "DSColors.dc.html": {
+   "x": 0,
+   "y": 1300,
+   "w": 1440,
+   "h": 1100,
+   "title": "Design system · colour"
+  },
+  "DSType.dc.html": {
+   "x": 1520,
+   "y": 1300,
+   "w": 1440,
+   "h": 900,
+   "title": "Design system · type, space, shape"
+  },
+  "DSComponents.dc.html": {
+   "x": 3040,
+   "y": 1300,
+   "w": 1440,
+   "h": 2300,
+   "title": "Design system · components"
+  },
+  "DSIcons.dc.html": {
+   "x": 4560,
+   "y": 1300,
+   "w": 1440,
+   "h": 958,
+   "title": "Design system · icons"
+  },
+  "Interactions.dc.html": {
+   "x": 6080,
+   "y": 1300,
+   "w": 1440,
+   "h": 1080,
+   "title": "Interaction notes"
+  },
+  "FindAC1.dc.html": {
+   "x": 0,
+   "y": 3980,
+   "w": 390,
+   "h": 844,
+   "title": "Find my AC · point the box"
+  },
+  "FindAC2.dc.html": {
+   "x": 470,
+   "y": 3980,
+   "w": 390,
+   "h": 844,
+   "title": "Find my AC · trying brands"
+  },
+  "FindAC3.dc.html": {
+   "x": 940,
+   "y": 3980,
+   "w": 390,
+   "h": 844,
+   "title": "Find my AC · found it"
+  },
+  "FindACNone.dc.html": {
+   "x": 1410,
+   "y": 3980,
+   "w": 390,
+   "h": 844,
+   "title": "Find my AC · no match (empty state)"
+  },
+  "AddAC.dc.html": {
+   "x": 1880,
+   "y": 3980,
+   "w": 390,
+   "h": 844,
+   "title": "Add / edit AC sheet"
+  },
+  "Remotes.dc.html": {
+   "x": 0,
+   "y": 5204,
+   "w": 390,
+   "h": 900,
+   "title": "Remotes list",
+   "is_interactive": true
+  },
+  "TVRemote.dc.html": {
+   "x": 470,
+   "y": 5204,
+   "w": 390,
+   "h": 1000,
+   "title": "TV remote view"
+  },
+  "AddDevice.dc.html": {
+   "x": 940,
+   "y": 5204,
+   "w": 390,
+   "h": 900,
+   "title": "Add device · choose method"
+  },
+  "AddPresets.dc.html": {
+   "x": 1410,
+   "y": 5204,
+   "w": 390,
+   "h": 900,
+   "title": "Add device · presets with confidence"
+  },
+  "FlipperImport.dc.html": {
+   "x": 1880,
+   "y": 5204,
+   "w": 390,
+   "h": 1120,
+   "title": "Flipper .ir import result"
+  },
+  "EmptyRemotes.dc.html": {
+   "x": 2350,
+   "y": 5204,
+   "w": 390,
+   "h": 844,
+   "title": "Empty state · no remotes yet"
+  },
+  "Schedules.dc.html": {
+   "x": 0,
+   "y": 6704,
+   "w": 390,
+   "h": 844,
+   "title": "Schedules list"
+  },
+  "ScheduleEditor.dc.html": {
+   "x": 470,
+   "y": 6704,
+   "w": 390,
+   "h": 1080,
+   "title": "Schedule editor"
+  },
+  "Settings.dc.html": {
+   "x": 940,
+   "y": 6704,
+   "w": 390,
+   "h": 1500,
+   "title": "Settings (owner area)"
+  },
+  "Firmware.dc.html": {
+   "x": 1410,
+   "y": 6704,
+   "w": 390,
+   "h": 844,
+   "title": "Firmware update · uploading"
+  },
+  "FirmwareRestart.dc.html": {
+   "x": 1880,
+   "y": 6704,
+   "w": 390,
+   "h": 844,
+   "title": "Firmware update · restarting overlay"
+  },
+  "Setup1.dc.html": {
+   "x": 0,
+   "y": 8584,
+   "w": 390,
+   "h": 844,
+   "title": "First-time setup · welcome"
+  },
+  "Setup2.dc.html": {
+   "x": 470,
+   "y": 8584,
+   "w": 390,
+   "h": 844,
+   "title": "First-time setup · choose Wi-Fi"
+  },
+  "Setup3.dc.html": {
+   "x": 940,
+   "y": 8584,
+   "w": 390,
+   "h": 844,
+   "title": "First-time setup · connect and open"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "ClimateOff.dc.html",
+  "ClimateHeat.dc.html",
+  "ClimateLight.dc.html",
+  "EmptyClimate.dc.html",
+  "Tablet.dc.html",
+  "DSColors.dc.html",
+  "DSType.dc.html",
+  "DSComponents.dc.html",
+  "DSIcons.dc.html",
+  "Interactions.dc.html",
+  "FindAC1.dc.html",
+  "FindAC2.dc.html",
+  "FindAC3.dc.html",
+  "FindACNone.dc.html",
+  "AddAC.dc.html",
+  "Remotes.dc.html",
+  "TVRemote.dc.html",
+  "AddDevice.dc.html",
+  "AddPresets.dc.html",
+  "FlipperImport.dc.html",
+  "EmptyRemotes.dc.html",
+  "Schedules.dc.html",
+  "ScheduleEditor.dc.html",
+  "Settings.dc.html",
+  "Firmware.dc.html",
+  "FirmwareRestart.dc.html",
+  "Setup1.dc.html",
+  "Setup2.dc.html",
+  "Setup3.dc.html"
+ ],
+ "notes": {
+  "climate": {
+   "x": 0,
+   "y": -260,
+   "text": "Climate",
+   "kind": "title1",
+   "maxW": 3530
+  },
+  "ds": {
+   "x": 0,
+   "y": 1040,
+   "text": "Design system",
+   "kind": "title1",
+   "maxW": 7520
+  },
+  "findac": {
+   "x": 0,
+   "y": 3720,
+   "text": "Find my AC",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "remotes": {
+   "x": 0,
+   "y": 4944,
+   "text": "Remotes",
+   "kind": "title1",
+   "maxW": 2740
+  },
+  "sched": {
+   "x": 0,
+   "y": 6444,
+   "text": "Schedules and settings",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "setup": {
+   "x": 0,
+   "y": 8324,
+   "text": "First-time setup",
+   "kind": "title1",
+   "maxW": 1330
+  }
+ },
+ "designSystems": []
+}

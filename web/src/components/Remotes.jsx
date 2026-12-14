@@ -1,86 +1,100 @@
 import { useMemo, useState } from 'preact/hooks';
 import { post } from '../api.js';
-import { toastErr, toastOk } from '../toast.js';
-import { DeviceGrid } from './DeviceGrid.jsx';
-import { ButtonEditor } from './ButtonEditor.jsx';
+import { toastErr, sent } from '../toast.js';
+import { Icon } from './icons.jsx';
+import { Hero } from './ui.jsx';
+import { DeviceView, findSlot } from './DeviceView.jsx';
+import { deviceIcon, groupDevices } from '../devices.js';
 import { AddDevice } from './AddDevice.jsx';
 
-export function Remotes({ codes, reloadCodes, protocols, presets, refresh }) {
-  const [editMode, setEditMode] = useState(false);
-  const [editing, setEditing] = useState(null);
-  const [adding, setAdding] = useState(null); // null | {device}
+const protoLabel = (list) => {
+  const count = {};
+  list.forEach((c) => {
+    const p = c.kind === 'raw' ? 'Raw' : c.protocol;
+    count[p] = (count[p] || 0) + 1;
+  });
+  return Object.entries(count).sort((a, b) => b[1] - a[1])[0][0];
+};
 
-  const devices = useMemo(() => {
-    const m = new Map();
-    codes.forEach((c) => {
-      if (!m.has(c.device)) m.set(c.device, []);
-      m.get(c.device).push(c);
-    });
-    return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-  }, [codes]);
+export function Remotes({ state, codes, codesLoaded, reloadCodes, protocols, presets, refresh }) {
+  const [open, setOpen] = useState(null); // device name
+  const [adding, setAdding] = useState(null); // null | {device, method}
+  const devices = useMemo(() => groupDevices(codes), [codes]);
+  const openList = open && devices.find(([d]) => d === open);
 
-  const renameDevice = async (dev, list) => {
-    const name = prompt('New device name', dev);
-    if (!name || name === dev) return;
+  const power = async (dev, code) => {
     try {
-      for (const c of list) await post('/api/codes/update', { id: c.id, device: name.slice(0, 23) });
-      toastOk('Renamed');
+      await post('/api/codes/send', { id: code.id });
+      sent(`${dev} power`);
     } catch (e) {
-      toastErr(e);
+      toastErr(e, { label: 'Retry', fn: () => power(dev, code) });
     }
-    reloadCodes();
   };
-
-  const deleteDevice = async (dev, list) => {
-    if (!confirm(`Delete "${dev}" and its ${list.length} buttons?`)) return;
-    try {
-      await post('/api/codes/delete', { device: dev });
-      toastOk('Deleted');
-    } catch (e) {
-      toastErr(e);
-    }
+  const afterSave = (dev) => {
     reloadCodes();
     refresh().catch(() => {});
+    if (dev) setOpen(dev);
   };
 
   return (
-    <section>
-      <div class="toolbar">
-        <button class="primary" onClick={() => setAdding({ device: '' })}>+ Add device</button>
-        {codes.length > 0 && (
-          <button class={editMode ? 'on' : ''} onClick={() => setEditMode(!editMode)}>{editMode ? 'Done' : '✎ Edit'}</button>
-        )}
+    <main class="screen">
+      <div class="page-h">
+        <h1>Remotes</h1>
+        <span class="sp" />
+        {devices.length > 0 && <button class="iconbtn filled" aria-label="Add a device" onClick={() => setAdding({})}><Icon n="plus" /></button>}
       </div>
-      {devices.length === 0 && (
-        <p class="muted center">No remotes yet. Add a TV from the presets, type a code, or import a Flipper Zero file.</p>
+
+      {!codesLoaded ? (
+        <div class="tiles"><div class="sk" style={{ height: '132px' }} /><div class="sk" style={{ height: '132px' }} /></div>
+      ) : devices.length === 0 ? (
+        <div class="card empty">
+          <Hero icon="tv" card={false} />
+          <h2>Add your TV in 30 seconds</h2>
+          <p class="muted">Pick the brand, tap Test power, done. Works for set-top boxes, soundbars, fans and LED strips too.</p>
+          <button class="btn btn-primary btn-lg btn-block" onClick={() => setAdding({})}><Icon n="plus" s={20} />Add a device</button>
+          <button class="btn btn-block" onClick={() => setAdding({ method: 'flipper' })}><Icon n="file" s={20} />Import a Flipper .ir file</button>
+        </div>
+      ) : (
+        <div class="tiles">
+          {devices.map(([dev, list]) => {
+            const pw = findSlot(list, 'power');
+            return (
+              <div class="tile" key={dev}>
+                <button class="tile-main" onClick={() => setOpen(dev)}>
+                  <span class="tile-ic"><Icon n={deviceIcon(dev)} /></span>
+                  <b>{dev}</b>
+                  <small>{protoLabel(list)} · {list.length} button{list.length === 1 ? '' : 's'}</small>
+                </button>
+                {pw && <button class="iconbtn" aria-label={`Power ${dev}`} onClick={() => power(dev, pw)}><Icon n="power" s={22} /></button>}
+              </div>
+            );
+          })}
+          <button class="tile add" aria-label="Add a device" onClick={() => setAdding({})}><span><Icon n="plus" />Add device</span></button>
+        </div>
       )}
-      {devices.map(([dev, list]) => (
-        <DeviceGrid
-          key={dev}
-          device={dev}
-          codes={list}
-          editMode={editMode}
-          onEdit={setEditing}
-          onRename={() => renameDevice(dev, list)}
-          onDelete={() => deleteDevice(dev, list)}
-          onAdd={() => setAdding({ device: dev })}
+
+      {openList && (
+        <DeviceView
+          device={open}
+          codes={openList[1]}
+          devices={devices.map(([d]) => d)}
+          onBack={() => setOpen(null)}
+          onRenamed={(d) => setOpen(d)}
+          reloadCodes={reloadCodes}
+          onAdd={() => setAdding({ device: open })}
         />
-      ))}
-      {editing && (
-        <ButtonEditor code={editing} devices={devices.map(([d]) => d)} onClose={() => setEditing(null)} onSaved={reloadCodes} />
       )}
       {adding && (
         <AddDevice
           device={adding.device}
+          method={adding.method}
+          hasRx={!!state.has_rx}
           protocols={protocols}
           presets={presets}
           onClose={() => setAdding(null)}
-          onSaved={() => {
-            reloadCodes();
-            refresh().catch(() => {});
-          }}
+          onSaved={afterSave}
         />
       )}
-    </section>
+    </main>
   );
 }

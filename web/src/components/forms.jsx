@@ -1,14 +1,15 @@
 import { useState } from 'preact/hooks';
-import { Field, Text } from './ui.jsx';
+import { Icon } from './icons.jsx';
+import { Field, Input } from './ui.jsx';
 import { saveCode, testCode } from '../api.js';
-import { toastErr, toastOk } from '../toast.js';
+import { toastErr, toastOk, sent } from '../toast.js';
 
 // Device + button name inputs shared by the single-button forms.
 export function NameFields({ device, setDevice, name, setName }) {
   return (
-    <div class="row2">
-      <Field label="Device"><Text value={device} onInput={setDevice} maxLength={23} placeholder="Living room TV" /></Field>
-      <Field label="Button"><Text value={name} onInput={setName} maxLength={31} placeholder="Power" /></Field>
+    <div class="two">
+      <Field label="Device"><Input value={device} onInput={setDevice} maxLength={23} placeholder="Living room TV" /></Field>
+      <Field label="Button"><Input value={name} onInput={setName} maxLength={31} placeholder="Power" /></Field>
     </div>
   );
 }
@@ -16,7 +17,7 @@ export function NameFields({ device, setDevice, name, setName }) {
 // Test (send without saving) and Save for one code body; body() may throw a parse error.
 export function TestSave({ body, onSaved, canSave, after }) {
   const [busy, setBusy] = useState(false);
-  const run = async (fn, msg) => {
+  const run = async (save) => {
     let b;
     try {
       b = body();
@@ -25,11 +26,14 @@ export function TestSave({ body, onSaved, canSave, after }) {
     }
     setBusy(true);
     try {
-      await fn(b);
-      toastOk(msg);
-      if (fn === saveCode) {
-        onSaved();
+      if (save) {
+        await saveCode(b);
+        toastOk(`${b.name} saved to ${b.device}`);
+        onSaved(b.device);
         after && after();
+      } else {
+        await testCode(b);
+        sent(b.name || 'test');
       }
     } catch (e) {
       toastErr(e);
@@ -37,10 +41,9 @@ export function TestSave({ body, onSaved, canSave, after }) {
     setBusy(false);
   };
   return (
-    <div class="actions">
-      <span class="grow" />
-      <button disabled={busy} onClick={() => run(testCode, 'Sent')}>▶ Test</button>
-      <button class="primary" disabled={busy || !canSave} onClick={() => run(saveCode, 'Button saved')}>Save button</button>
+    <div class="two">
+      <button class="btn" disabled={busy} onClick={() => run(false)}><Icon n="signal" s={20} />Test</button>
+      <button class="btn btn-primary" disabled={busy || !canSave} onClick={() => run(true)}>Save button</button>
     </div>
   );
 }

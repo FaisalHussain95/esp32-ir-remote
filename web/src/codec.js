@@ -81,3 +81,24 @@ export const fmtHex = (v) => {
   if (!s) return '';
   return '0x' + s.replace(/^0x/i, '').toUpperCase();
 };
+
+// Flipper "parsed" protocols the firmware converts (irlib_from_flipper).
+export const FLIPPER_PROTOS = ['NEC', 'NECext', 'Samsung32', 'SIRC', 'SIRC15', 'SIRC20', 'RC5', 'RC5X', 'RC6'];
+export const RAW_MAX = 1024;
+
+// Why a Flipper signal can't be imported, or '' if it looks fine.
+export function flipperProblem(sig) {
+  if (sig.type === 'raw') {
+    const n = (sig.data || []).length;
+    if (n < 4) return 'Raw signal too short';
+    if (n > RAW_MAX) return `Raw signal too long (${n.toLocaleString()} timings, max ${RAW_MAX.toLocaleString()})`;
+    return '';
+  }
+  if (!FLIPPER_PROTOS.some((p) => p.toLowerCase() === String(sig.protocol || '').toLowerCase())) return `Unknown protocol: ${sig.protocol || '?'}`;
+  if (sig.address === undefined || sig.command === undefined) return 'Missing address or command';
+  return '';
+}
+
+const hx = (n) => '0x' + Number(n || 0).toString(16).toUpperCase().padStart(2, '0');
+export const flipperSummary = (sig) =>
+  sig.type === 'raw' ? `Raw · ${(sig.data || []).length} timings · ${Math.round((sig.frequency || 38000) / 1000)} kHz` : `${sig.protocol} · ${hx(sig.address)} ${hx(sig.command)}`;

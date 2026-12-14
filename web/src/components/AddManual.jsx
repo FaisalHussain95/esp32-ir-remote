@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
-import { Field, Select, Text } from './ui.jsx';
+import { Field, Input, Select } from './ui.jsx';
 import { NameFields, TestSave } from './forms.jsx';
 import { fmtHex } from '../codec.js';
 
@@ -10,7 +10,7 @@ export function AddManual({ device: dev0, protocols, onSaved }) {
   const [proto, setProto] = useState('NEC');
   const [value, setValue] = useState('');
   const [bits, setBits] = useState('');
-  const [repeat, setRepeat] = useState(0);
+  const [repeat, setRepeat] = useState('0');
   const p = protos.find((x) => x.name === proto);
 
   const body = () => {
@@ -22,17 +22,19 @@ export function AddManual({ device: dev0, protocols, onSaved }) {
   };
 
   return (
-    <div>
+    <>
       <NameFields device={device} setDevice={setDevice} name={name} setName={setName} />
       <Field label="Protocol">
         <Select value={proto} options={(protos.length ? protos : [{ name: 'NEC' }]).map((x) => [x.name, x.name])} onChange={(v) => { setProto(v); setBits(''); }} />
       </Field>
-      <div class="row2">
-        <Field label="Value (hex)"><Text value={value} onInput={setValue} placeholder="0x20DF10EF" autocapitalize="characters" spellcheck={false} /></Field>
-        <Field label="Bits"><input type="number" min="1" max="64" value={bits} placeholder={p ? String(p.bits) : ''} onInput={(e) => setBits(e.currentTarget.value)} /></Field>
+      <div class="two">
+        <Field label="Value (hex)"><Input value={value} onInput={setValue} placeholder="0x20DF10EF" autocapitalize="characters" spellcheck={false} class="num" /></Field>
+        <Field label="Bits"><Input type="number" min="1" max="64" inputmode="numeric" value={bits} placeholder={p ? String(p.bits) : ''} onInput={setBits} /></Field>
       </div>
-      <Field label="Extra repeat frames (0–5)"><input type="number" min="0" max="5" value={repeat} onInput={(e) => setRepeat(e.currentTarget.value)} /></Field>
+      <Field label="Extra repeat frames">
+        <Select value={repeat} onChange={setRepeat} options={[0, 1, 2, 3, 4, 5].map((n) => [String(n), n ? String(n) : 'None'])} />
+      </Field>
       <TestSave body={body} onSaved={onSaved} canSave={name.trim() && device.trim() && value} after={() => { setName(''); setValue(''); }} />
-    </div>
+    </>
   );
 }

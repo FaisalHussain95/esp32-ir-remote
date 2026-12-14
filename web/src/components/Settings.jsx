@@ -1,155 +1,145 @@
 import { useState } from 'preact/hooks';
-import { get, post, saveCode } from '../api.js';
-import { toast, toastErr, toastOk } from '../toast.js';
-import { Field, Select, Text, fmtBytes, fmtDuration } from './ui.jsx';
+import { post, saveCode } from '../api.js';
+import { toastErr, toastOk } from '../toast.js';
+import { Icon } from './icons.jsx';
+import { Row, Sheet, Dialog, Field, Input, Select, Switch, Bars, Progress, fmtBytes, fmtDuration } from './ui.jsx';
+import { WifiPicker } from './WifiPicker.jsx';
+import { Firmware, Restarting } from './Firmware.jsx';
 
 const TZS = [
   ['UTC0', 'UTC'],
-  ['PKT-5', 'Pakistan (PKT, UTC+5)'],
-  ['IST-5:30', 'India (IST, UTC+5:30)'],
+  ['PKT-5', 'Pakistan (PKT)'],
+  ['IST-5:30', 'India (IST)'],
   ['<+06>-6', 'Bangladesh (UTC+6)'],
   ['<+04>-4', 'UAE / Oman (UTC+4)'],
   ['<+03>-3', 'Saudi Arabia / Turkey (UTC+3)'],
-  ['EET-2EEST,M3.5.0/3,M10.5.0/4', 'Eastern Europe (EET/EEST)'],
-  ['CET-1CEST,M3.5.0,M10.5.0/3', 'Central Europe, Paris (CET/CEST)'],
-  ['GMT0BST,M3.5.0/1,M10.5.0', 'UK / Ireland (GMT/BST)'],
+  ['EET-2EEST,M3.5.0/3,M10.5.0/4', 'Eastern Europe (EET)'],
+  ['CET-1CEST,M3.5.0,M10.5.0/3', 'Central Europe, Paris (CET)'],
+  ['GMT0BST,M3.5.0/1,M10.5.0', 'UK / Ireland (GMT)'],
   ['EST5EDT,M3.2.0,M11.1.0', 'US Eastern'],
   ['CST6CDT,M3.2.0,M11.1.0', 'US Central'],
   ['MST7MDT,M3.2.0,M11.1.0', 'US Mountain'],
   ['PST8PDT,M3.2.0,M11.1.0', 'US Pacific'],
-  ['CST-8', 'China (CST, UTC+8)'],
-  ['JST-9', 'Japan (JST, UTC+9)'],
+  ['CST-8', 'China (CST)'],
+  ['JST-9', 'Japan (JST)'],
   ['AEST-10AEDT,M10.1.0,M4.1.0/3', 'Australia East (Sydney)'],
 ];
+const tzName = (tz) => (TZS.find(([v]) => v === tz) || [0, tz || 'Not set'])[1];
 
-// After OTA / restart: wait for the device to come back, then reload the page.
-function waitAndReload(msg) {
-  toast(msg);
-  const t0 = Date.now();
-  const poll = () =>
-    fetch('/api/state', { cache: 'no-store' })
-      .then((r) => (r.ok || r.status === 401 ? location.reload() : Promise.reject()))
-      .catch(() => (Date.now() - t0 < 120000 ? setTimeout(poll, 2000) : location.reload()));
-  setTimeout(poll, 6000);
-}
-
-function Wifi({ dev }) {
-  const [nets, setNets] = useState(null);
+function WifiSheet({ dev, onClose }) {
   const [ssid, setSsid] = useState('');
   const [pass, setPass] = useState('');
-  const [busy, setBusy] = useState(false);
-  const scan = async () => {
-    setBusy(true);
-    try {
-      setNets(await get('/api/wifi/scan'));
-    } catch (e) {
-      toastErr(e);
-    }
-    setBusy(false);
-  };
+  const [forget, setForget] = useState(false);
   const connect = async () => {
     try {
       await post('/api/wifi', { ssid, password: pass });
-      toastOk(`Connecting to ${ssid}… the device may get a new IP address (try http://${dev.name}.local)`);
+      toastOk(`Connecting to ${ssid}… if this page stops, open http://${dev.name}.local`);
+      onClose();
     } catch (e) {
       toastErr(e);
     }
   };
-  const forget = async () => {
-    if (!confirm('Forget the Wi-Fi network? The device will start its setup access point.')) return;
-    post('/api/wifi/forget').then(() => toastOk('Wi-Fi forgotten')).catch(toastErr);
-  };
+  const doForget = () =>
+    post('/api/wifi/forget')
+      .then(() => { toastOk('Wi-Fi forgotten: the box starts its setup network'); onClose(); })
+      .catch(toastErr);
   return (
-    <div class="card">
-      <h3>Wi-Fi</h3>
-      <p class="muted small">
-        {dev.ssid ? `Connected to ${dev.ssid} · ${dev.ip} · ${dev.rssi} dBm` : 'Not connected'}
-        {dev.ap ? ` · setup AP "${dev.ap_ssid}" active` : ''}
-      </p>
-      <button class="wide" disabled={busy} onClick={scan}>{busy ? 'Scanning…' : 'Scan networks'}</button>
-      {nets && (
-        <div class="list">
-          {nets.length === 0 && <p class="muted">No networks found.</p>}
-          {nets.map((n) => (
-            <button key={n.ssid} class={'list-item row' + (n.ssid === ssid ? ' on' : '')} onClick={() => setSsid(n.ssid)}>
-              <span class="grow">{n.secure ? '🔒 ' : ''}{n.ssid}</span>
-              <small>{n.rssi} dBm</small>
-            </button>
-          ))}
-        </div>
+    <>
+      <Sheet title="Wi-Fi" onClose={onClose}>
+        <WifiPicker ssid={ssid} setSsid={setSsid} pass={pass} setPass={setPass} />
+        <button class="btn btn-primary btn-lg btn-block" disabled={!ssid} onClick={connect}>Connect</button>
+        {dev.ssid && <button class="link-btn danger" style={{ alignSelf: 'center' }} onClick={() => setForget(true)}><Icon n="trash" s={18} />Forget {dev.ssid}</button>}
+      </Sheet>
+      {forget && (
+        <Dialog label="Forget Wi-Fi" onClose={() => setForget(false)}>
+          <h2>Forget {dev.ssid}?</h2>
+          <p class="muted" style={{ marginBottom: '16px' }}>The box leaves your network and opens its setup Wi-Fi “{dev.ap_ssid || dev.name}”.</p>
+          <div class="two">
+            <button class="btn" onClick={() => setForget(false)}>Cancel</button>
+            <button class="btn btn-danger solid" onClick={doForget}>Forget</button>
+          </div>
+        </Dialog>
       )}
-      <Field label="Network (SSID)"><Text value={ssid} onInput={setSsid} maxLength={32} /></Field>
-      <Field label="Password"><input type="password" value={pass} maxLength={64} onInput={(e) => setPass(e.currentTarget.value)} /></Field>
-      <div class="actions">
-        <button class="danger" onClick={forget}>Forget</button>
-        <span class="grow" />
-        <button class="primary" disabled={!ssid} onClick={connect}>Connect</button>
-      </div>
-    </div>
+    </>
   );
 }
 
-function DeviceSettings({ dev, refresh }) {
-  const known = TZS.some(([v]) => v === dev.tz);
-  const [name, setName] = useState(dev.name);
-  const [friendly, setFriendly] = useState(dev.friendly);
-  const [tzSel, setTzSel] = useState(known ? dev.tz : 'custom');
-  const [tz, setTz] = useState(dev.tz);
+// One-setting sheets: friendly name, host name, time zone.
+function EditSheet({ what, dev, onClose, refresh }) {
+  const [v, setV] = useState(what === 'tz' ? (TZS.some(([x]) => x === dev.tz) ? dev.tz : 'custom') : dev[what]);
+  const [custom, setCustom] = useState(dev.tz || '');
   const save = async () => {
-    const t = tzSel === 'custom' ? tz.trim() : tzSel;
-    if (!/^[a-z0-9-]{1,31}$/i.test(name)) return toastErr('Host name: letters, digits and dashes only');
+    const val = what === 'tz' && v === 'custom' ? custom.trim() : String(v).trim();
+    if (what === 'name' && !/^[a-z0-9-]{1,31}$/i.test(val)) return toastErr('Hostname: letters, digits and dashes only');
+    if (!val) return;
     try {
-      await post('/api/settings', { name, friendly, tz: t });
+      await post('/api/settings', { [what]: val });
       toastOk('Saved');
+      refresh().catch(() => {});
+      onClose();
+    } catch (e) {
+      toastErr(e);
+    }
+  };
+  const title = { friendly: 'Friendly name', name: 'Hostname', tz: 'Time zone' }[what];
+  return (
+    <Sheet title={title} onClose={onClose}>
+      {what === 'friendly' && <Field label="Shown at the top of every page"><Input value={v} onInput={setV} maxLength={47} /></Field>}
+      {what === 'name' && <Field label="Name on the network" hint={`Open the remote at http://${v || 'ir-remote'}.local`}><Input value={v} onInput={setV} maxLength={31} autocapitalize="off" /></Field>}
+      {what === 'tz' && (
+        <>
+          <Field label="Used by schedules"><Select value={v} onChange={setV} options={[...TZS, ['custom', 'Custom POSIX TZ…']]} /></Field>
+          {v === 'custom' && <Field label="POSIX TZ string" hint="e.g. CET-1CEST,M3.5.0,M10.5.0/3"><Input value={custom} onInput={setCustom} maxLength={63} autocapitalize="off" /></Field>}
+        </>
+      )}
+      <button class="btn btn-primary btn-lg btn-block" onClick={save}>Save</button>
+    </Sheet>
+  );
+}
+
+function PasswordSheet({ dev, onClose }) {
+  const [user, setUser] = useState(dev.auth_user || 'admin');
+  const [pass, setPass] = useState('');
+  const save = async () => {
+    try {
+      await post('/api/settings', { auth_user: user, auth_pass: pass });
+      toastOk('Password set: the browser will ask for it');
+      setTimeout(() => location.reload(), 1200);
+    } catch (e) {
+      toastErr(e);
+    }
+  };
+  return (
+    <Sheet title="Web password" onClose={onClose}>
+      <p class="muted" style={{ fontSize: '14px' }}>Phones that open the remote must type this once. Write it down: a factory reset is the only way to clear a lost password.</p>
+      <Field label="User"><Input value={user} onInput={setUser} maxLength={31} autocomplete="username" autocapitalize="off" /></Field>
+      <Field label="Password"><Input type="password" value={pass} onInput={setPass} maxLength={63} autocomplete="new-password" /></Field>
+      <button class="btn btn-primary btn-lg btn-block" disabled={!user || !pass} onClick={save}>Save password</button>
+    </Sheet>
+  );
+}
+
+export function Settings({ state, refresh, codes, reloadCodes }) {
+  const dev = state.device;
+  const [sheet, setSheet] = useState(null); // wifi | friendly | name | tz | pass
+  const [dialog, setDialog] = useState(null); // nopass | restart | reset
+  const [keep, setKeep] = useState(true);
+  const [fw, setFw] = useState(false);
+  const [restarting, setRestarting] = useState(null);
+  const [prog, setProg] = useState(null);
+  const connected = !!dev.ip;
+
+  const disablePass = async () => {
+    try {
+      await post('/api/settings', { auth_pass: '' });
+      toastOk('Password removed');
+      setDialog(null);
       refresh().catch(() => {});
     } catch (e) {
       toastErr(e);
     }
   };
-  return (
-    <div class="card">
-      <h3>Device</h3>
-      <Field label="Display name"><Text value={friendly} onInput={setFriendly} maxLength={47} /></Field>
-      <Field label="Host name" hint={`http://${name}.local`}><Text value={name} onInput={setName} maxLength={31} /></Field>
-      <Field label="Time zone">
-        <Select value={tzSel} options={[...TZS, ['custom', 'Custom POSIX TZ…']]} onChange={setTzSel} />
-      </Field>
-      {tzSel === 'custom' && (
-        <Field label="POSIX TZ string" hint='e.g. "CET-1CEST,M3.5.0,M10.5.0/3"'><Text value={tz} onInput={setTz} maxLength={63} /></Field>
-      )}
-      <div class="actions"><span class="grow" /><button class="primary" onClick={save}>Save</button></div>
-    </div>
-  );
-}
 
-function Security({ dev }) {
-  const [user, setUser] = useState(dev.auth_user || 'admin');
-  const [pass, setPass] = useState('');
-  const save = async () => {
-    if (!pass && dev.auth && !confirm('An empty password disables the login. Continue?')) return;
-    try {
-      await post('/api/settings', { auth_user: user, auth_pass: pass });
-      toastOk(pass ? 'Password set: the browser will ask for it' : 'Login disabled');
-      if (pass) setTimeout(() => location.reload(), 1200);
-    } catch (e) {
-      toastErr(e);
-    }
-  };
-  return (
-    <div class="card">
-      <h3>Web password</h3>
-      <p class="muted small">{dev.auth ? `Login enabled for "${dev.auth_user}".` : 'No password: anyone on the network can use this page.'}</p>
-      <div class="row2">
-        <Field label="User"><Text value={user} onInput={setUser} maxLength={31} autocomplete="username" /></Field>
-        <Field label="Password" hint="Empty disables the login"><input type="password" value={pass} maxLength={63} autocomplete="new-password" onInput={(e) => setPass(e.currentTarget.value)} /></Field>
-      </div>
-      <div class="actions"><span class="grow" /><button class="primary" disabled={!user} onClick={save}>Save</button></div>
-    </div>
-  );
-}
-
-function Backup({ reloadCodes }) {
-  const [prog, setProg] = useState(null);
   const restore = async (e) => {
     const f = e.currentTarget.files && e.currentTarget.files[0];
     e.currentTarget.value = '';
@@ -163,7 +153,7 @@ function Backup({ reloadCodes }) {
       return toastErr(err);
     }
     let ok = 0, fail = 0;
-    setProg([0, list.length]);
+    setProg(0);
     for (const c of list) {
       const b = { name: c.name, device: c.device, repeat: c.repeat || 0 };
       if (Array.isArray(c.raw)) Object.assign(b, { raw: c.raw, khz: c.khz || 38 });
@@ -174,114 +164,126 @@ function Backup({ reloadCodes }) {
       } catch {
         fail++;
       }
-      setProg([ok + fail, list.length]);
+      setProg(((ok + fail) / list.length) * 100);
     }
     setProg(null);
     reloadCodes();
+    refresh().catch(() => {});
     (fail ? toastErr : toastOk)(`Restored ${ok} codes${fail ? `, ${fail} failed` : ''}`);
   };
+
+  const restart = () => post('/api/restart').then(() => { setDialog(null); setRestarting('restart'); }).catch(toastErr);
+  const reset = () =>
+    post('/api/factory_reset', { confirm: true, keep_codes: keep })
+      .then(() => { setDialog(null); setRestarting('reset'); })
+      .catch(toastErr);
+
+  const storePct = dev.fs_total ? (dev.fs_used / dev.fs_total) * 100 : 0;
+
   return (
-    <div class="card">
-      <h3>Backup</h3>
-      <p class="muted small">Download all remote buttons as JSON, or restore them (added to the current library).</p>
-      <div class="row2">
-        <a class="btn" href="/api/codes/export" download="ir-codes.json">⬇ Download backup</a>
-        <label class="btn">⬆ Restore…<input type="file" accept=".json,application/json" hidden onChange={restore} /></label>
+    <main class="screen">
+      <div class="page-h"><h1>Settings</h1></div>
+
+      <div class="group-t first">Wi-Fi</div>
+      <div class="group">
+        <button class="row" onClick={() => setSheet('wifi')}>
+          <span class="ri"><Icon n="wifi" s={18} /></span>
+          <span class="rt">
+            <b>{dev.ssid || 'Not connected'}</b>
+            <small>{connected ? `Connected · ${dev.rssi} dBm · ${dev.ip}` : dev.ap ? `Setup network “${dev.ap_ssid}” is on` : 'Not connected'}</small>
+          </span>
+          {connected && <Bars rssi={dev.rssi} />}
+          <Icon n="chev-r" s={18} w={2} cls="chev" />
+        </button>
+        <Row icon="search" title="Choose another network" chev onClick={() => setSheet('wifi')} />
       </div>
-      {prog && <div class="progress"><div style={{ width: `${(prog[0] / prog[1]) * 100}%` }} /></div>}
-    </div>
-  );
-}
 
-function Firmware({ dev }) {
-  const [file, setFile] = useState(null);
-  const [pct, setPct] = useState(null);
-  const upload = () => {
-    if (!file) return;
-    if (/factory/i.test(file.name) && !confirm('This looks like a factory image. Upload the .ota.bin instead. Continue anyway?')) return;
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', '/api/ota');
-    xhr.setRequestHeader('Content-Type', 'application/octet-stream');
-    xhr.upload.onprogress = (e) => e.lengthComputable && setPct(Math.round((e.loaded / e.total) * 100));
-    xhr.onload = () => {
-      if (xhr.status === 401) return location.reload();
-      if (xhr.status === 200) {
-        setPct(100);
-        waitAndReload('Update installed, restarting…');
-      } else {
-        setPct(null);
-        let m = `HTTP ${xhr.status}`;
-        try {
-          m = JSON.parse(xhr.responseText).error || m;
-        } catch {}
-        toastErr(m);
-      }
-    };
-    xhr.onerror = () => {
-      setPct(null);
-      toastErr('Upload failed');
-    };
-    setPct(0);
-    xhr.send(file);
-  };
-  return (
-    <div class="card">
-      <h3>Firmware update</h3>
-      <p class="muted small">Current version {dev.version} (ESP-IDF {dev.idf}). Choose the <b>.ota.bin</b> from a release.</p>
-      <input type="file" accept=".bin,application/octet-stream" onChange={(e) => setFile(e.currentTarget.files[0] || null)} />
-      {pct !== null && <div class="progress"><div style={{ width: `${pct}%` }} /></div>}
-      {pct !== null && <p class="muted small center">{pct < 100 ? `Uploading ${pct}%` : 'Restarting…'}</p>}
-      <div class="actions"><span class="grow" /><button class="primary" disabled={!file || pct !== null} onClick={upload}>Update</button></div>
-    </div>
-  );
-}
-
-function System({ dev, refresh }) {
-  const [keep, setKeep] = useState(true);
-  const restart = () => confirm('Restart the device?') && post('/api/restart').then(() => waitAndReload('Restarting…')).catch(toastErr);
-  const reset = () => {
-    if (!confirm(`Factory reset: erase Wi-Fi, settings, AC units and schedules${keep ? '' : ' AND all remote buttons'}?`)) return;
-    post('/api/factory_reset', { confirm: true, keep_codes: keep }).then(() => waitAndReload('Resetting… reconnect to the setup Wi-Fi if needed')).catch(toastErr);
-  };
-  const rows = [
-    ['Version', dev.version],
-    ['IP address', dev.ip || '–'],
-    ['Wi-Fi', dev.ssid ? `${dev.ssid} (${dev.rssi} dBm)` : '–'],
-    ['Uptime', fmtDuration(dev.uptime_s)],
-    ['Time', dev.time || 'not synced'],
-    ['Free heap', fmtBytes(dev.heap)],
-    ['Free PSRAM', fmtBytes(dev.psram)],
-    ['Storage', `${fmtBytes(dev.fs_used)} / ${fmtBytes(dev.fs_total)}`],
-    ['Buttons', `${dev.codes} / ${dev.codes_max}`],
-  ];
-  return (
-    <div class="card">
-      <h3>System</h3>
-      <table class="info">
-        <tbody>{rows.map(([k, v]) => <tr key={k}><th>{k}</th><td>{v}</td></tr>)}</tbody>
-      </table>
-      <div class="actions">
-        <button onClick={() => refresh().catch(() => {})}>Refresh</button>
-        <span class="grow" />
-        <button onClick={restart}>Restart</button>
+      <div class="group-t">Device</div>
+      <div class="group">
+        <Row icon="edit" title="Friendly name" value={dev.friendly} chev onClick={() => setSheet('friendly')} />
+        <Row icon="chip" title="Hostname" value={dev.name} chev onClick={() => setSheet('name')} />
+        <Row icon="globe" title="Time zone" value={tzName(dev.tz)} chev onClick={() => setSheet('tz')} />
       </div>
-      <hr />
-      <label class="check"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.currentTarget.checked)} /> Keep remote buttons</label>
-      <button class="wide danger" onClick={reset}>Factory reset</button>
-    </div>
-  );
-}
 
-export function Settings({ state, refresh, reloadCodes }) {
-  const dev = state.device;
-  return (
-    <section>
-      <Wifi dev={dev} />
-      <DeviceSettings dev={dev} refresh={refresh} />
-      <Security dev={dev} />
-      <Backup reloadCodes={reloadCodes} />
-      <Firmware dev={dev} />
-      <System dev={dev} refresh={refresh} />
-    </section>
+      <div class="group-t">Security</div>
+      <div class="group">
+        <Row icon="lock" title="Web password" sub={dev.auth ? `On · user “${dev.auth_user}”` : 'Ask for a password on new phones'}>
+          <Switch on={dev.auth} label="Web password" onChange={(v) => (v ? setSheet('pass') : setDialog('nopass'))} />
+        </Row>
+        {dev.auth && <Row icon="edit" title="Change password" chev onClick={() => setSheet('pass')} />}
+      </div>
+
+      <div class="group-t">Backup &amp; restore</div>
+      <div class="group">
+        <a class="row" href="/api/codes/export" download="ir-codes.json">
+          <span class="ri"><Icon n="download" s={18} /></span>
+          <span class="rt"><b>Download code library</b><small>ir-codes.json · {codes.length} codes</small></span>
+        </a>
+        <label class="row" style={{ cursor: 'pointer' }}>
+          <span class="ri"><Icon n="upload" s={18} /></span>
+          <span class="rt"><b>Restore from file</b><small>Adds the codes to this box</small></span>
+          <input type="file" accept=".json,application/json" class="sr" onChange={restore} />
+        </label>
+        {prog !== null && <div class="row"><span class="rt"><Progress pct={prog} label="Restoring codes" /></span></div>}
+      </div>
+
+      <div class="group-t">Firmware</div>
+      <div class="group">
+        <Row icon="chip" title={`Version ${dev.version}`} sub={`ESP-IDF ${dev.idf}`} />
+        <Row icon="upload" title="Upload update (.ota.bin)" chev onClick={() => setFw(true)} />
+      </div>
+
+      <div class="group-t">System</div>
+      <div class="group">
+        <Row title="IP address" value={<span class="num">{dev.ip || '–'}</span>} />
+        <Row title="Uptime" value={<span class="num">{fmtDuration(dev.uptime_s)}</span>} />
+        <Row title="Device time" value={<span class="num">{dev.time || 'Not synced'}</span>} />
+        <Row title="Free memory" value={<span class="num">{fmtBytes(dev.heap)} · PSRAM {fmtBytes(dev.psram)}</span>} />
+        <div class="row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '8px', padding: '14px 16px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '14px' }}>
+            <b style={{ fontWeight: 600 }}>Storage</b>
+            <span class="muted num">{fmtBytes(dev.fs_used)} of {fmtBytes(dev.fs_total)}</span>
+          </div>
+          <div class="meter" role="img" aria-label={`Storage ${Math.round(storePct)} percent used`}><i style={{ width: `${storePct}%`, background: 'var(--cool)' }} /></div>
+          <span class="muted num" style={{ fontSize: '13px' }}>{dev.codes} / {dev.codes_max} codes</span>
+        </div>
+        <Row icon="restart" title="Restart box" onClick={() => setDialog('restart')} />
+        <Row icon="trash" title="Factory reset" sub="Erases Wi-Fi and settings" cls="danger" onClick={() => setDialog('reset')} />
+      </div>
+
+      {sheet === 'wifi' && <WifiSheet dev={dev} onClose={() => setSheet(null)} />}
+      {['friendly', 'name', 'tz'].includes(sheet) && <EditSheet what={sheet} dev={dev} refresh={refresh} onClose={() => setSheet(null)} />}
+      {sheet === 'pass' && <PasswordSheet dev={dev} onClose={() => setSheet(null)} />}
+
+      {dialog === 'nopass' && (
+        <Dialog label="Turn off password" onClose={() => setDialog(null)}>
+          <h2>Turn off the password?</h2>
+          <p class="muted" style={{ marginBottom: '16px' }}>Anyone on your Wi-Fi will be able to use the remote and change settings.</p>
+          <div class="two"><button class="btn" onClick={() => setDialog(null)}>Cancel</button><button class="btn btn-danger solid" onClick={disablePass}>Turn off</button></div>
+        </Dialog>
+      )}
+      {dialog === 'restart' && (
+        <Dialog label="Restart" onClose={() => setDialog(null)}>
+          <h2>Restart the box?</h2>
+          <p class="muted" style={{ marginBottom: '16px' }}>It’s back in about 20 seconds. Nothing is lost.</p>
+          <div class="two"><button class="btn" onClick={() => setDialog(null)}>Cancel</button><button class="btn btn-primary" onClick={restart}>Restart</button></div>
+        </Dialog>
+      )}
+      {dialog === 'reset' && (
+        <Dialog label="Factory reset" onClose={() => setDialog(null)}>
+          <h2>Factory reset?</h2>
+          <p class="muted" style={{ marginBottom: '16px' }}>This erases Wi-Fi, ACs and schedules. The box restarts in setup mode.</p>
+          <label class="check"><input type="checkbox" checked={keep} onChange={(e) => setKeep(e.currentTarget.checked)} /> Keep my remotes</label>
+          <div class="two" style={{ marginTop: '12px' }}><button class="btn" onClick={() => setDialog(null)}>Cancel</button><button class="btn btn-danger solid" onClick={reset}>Reset</button></div>
+        </Dialog>
+      )}
+      {restarting && (
+        <Restarting
+          title={restarting === 'reset' ? 'Resetting…' : 'Restarting…'}
+          text={restarting === 'reset' ? `The box restarts in setup mode. Join its Wi-Fi “${dev.ap_ssid || dev.name + '-…'}” to set it up again.` : undefined}
+        />
+      )}
+      {fw && <Firmware dev={dev} onBack={() => setFw(false)} />}
+    </main>
   );
 }

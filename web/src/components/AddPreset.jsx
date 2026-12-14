@@ -1,92 +1,137 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { saveCode, testCode } from '../api.js';
 import { toastErr, toastOk } from '../toast.js';
-import { Field, Select, Text } from './ui.jsx';
+import { Icon } from './icons.jsx';
+import { Banner, Badge, Field, Input, Progress, Row } from './ui.jsx';
+import { deviceIcon } from '../devices.js';
 
-const uniq = (a) => [...new Set(a)].sort();
+const uniq = (a) => [...new Set(a)].sort((x, y) => x.localeCompare(y));
+const plural = (c) => (/s$/i.test(c) ? c : c + 's');
 
-export function AddPreset({ device, presets, onSaved, onClose }) {
+// From presets: category → brand → models (cards with confidence badges and "Test power").
+export function AddPreset({ device, presets, onSaved, onClose, setTitle, back, other }) {
   const all = presets.devices || [];
-  const [cat, setCat] = useState('');
-  const [brand, setBrand] = useState('');
-  const [pick, setPick] = useState(-1);
+  const [cat, setCat] = useState(null);
+  const [brand, setBrand] = useState(null);
+  const [tested, setTested] = useState(-1);
   const [devName, setDevName] = useState(device || '');
   const [progress, setProgress] = useState(null);
 
-  const list = useMemo(() => all.map((p, i) => ({ ...p, i })).filter((p) => (!cat || p.category === cat) && (!brand || p.brand === brand)), [all, cat, brand]);
-  const sel = pick >= 0 ? all[pick] : null;
-  const body = (b) => ({ name: b.name, device: devName.trim(), protocol: sel.protocol, value: b.value, bits: sel.bits, repeat: sel.repeat || 0 });
-  const powerBtn = sel && (sel.buttons.find((b) => /^power$/i.test(b.name)) || sel.buttons.find((b) => /power|on/i.test(b.name)) || sel.buttons[0]);
+  const cats = useMemo(() => uniq(all.map((p) => p.category)), [all]);
+  const brands = useMemo(() => uniq(all.filter((p) => p.category === cat).map((p) => p.brand)), [all, cat]);
+  const models = useMemo(() => all.map((p, i) => ({ ...p, i })).filter((p) => p.category === cat && p.brand === brand), [all, cat, brand]);
 
-  const choose = (i) => {
-    setPick(i);
-    const p = all[i];
-    if (!device) setDevName(`${p.brand} ${p.category}`.slice(0, 23));
+  // Header title + back button follow the current level.
+  useEffect(() => {
+    setTitle(brand ? `${brand} ${plural(cat)}` : cat ? plural(cat) : 'From presets');
+    back.current = brand ? () => { setBrand(null); setTested(-1); } : cat && cats.length > 1 ? () => setCat(null) : null;
+    return () => {
+      back.current = null;
+    };
+  }, [cat, brand]);
+  useEffect(() => {
+    if (cats.length === 1 && !cat) setCat(cats[0]);
+  }, [cats]);
+
+  const body = (p, b, dev) => ({ name: b.name, device: dev, protocol: p.protocol, value: b.value, bits: p.bits, repeat: p.repeat || 0 });
+  const powerOf = (p) => p.buttons.find((b) => /^power$/i.test(b.name)) || p.buttons.find((b) => /power|^on$/i.test(b.name)) || p.buttons[0];
+
+  const test = async (p) => {
+    try {
+      await testCode(body(p, powerOf(p), 'test'));
+      setTested(p.i);
+      if (!device) setDevName(`${p.brand} ${p.category}`.slice(0, 23));
+    } catch (e) {
+      toastErr(e);
+    }
   };
 
-  const test = () => testCode(body(powerBtn)).then(() => toastOk(`Sent ${powerBtn.name}: did the device react?`)).catch(toastErr);
-
-  const addAll = async () => {
+  const saveAll = async (p) => {
+    const dev = devName.trim();
     let ok = 0, fail = 0;
     setProgress(0);
-    for (const b of sel.buttons) {
+    for (const b of p.buttons) {
       try {
-        await saveCode(body(b));
+        await saveCode(body(p, b, dev));
         ok++;
       } catch (e) {
-        fail++;
-        if (fail === 1) toastErr(`${b.name}: ${e.message}`);
+        if (!fail++) toastErr(`${b.name}: ${e.message}`);
       }
-      setProgress(ok + fail);
-    }
-    onSaved();
-    if (fail) toastErr(`${ok} buttons added, ${fail} failed`);
-    else {
-      toastOk(`${ok} buttons added to ${devName}`);
-      onClose();
+      setProgress(((ok + fail) / p.buttons.length) * 100);
     }
     setProgress(null);
+    onSaved(ok ? dev : null);
+    if (!fail) {
+      toastOk(`${dev} added · ${ok} buttons`);
+      onClose();
+    } else toastErr(`${ok} buttons added, ${fail} failed`);
   };
 
   if (!all.length) return <p class="muted">No presets available.</p>;
 
-  if (sel) {
+  const crumbs = (
+    <nav aria-label="Breadcrumb" class="crumbs">
+      From presets
+      {cat && <><Icon n="chev-r" s={14} w={2} />{brand ? cat : <b>{cat}</b>}</>}
+      {brand && <><Icon n="chev-r" s={14} w={2} /><b>{brand}</b></>}
+    </nav>
+  );
+
+  if (!cat) {
     return (
-      <div>
-        <p><b>{sel.brand}</b> · {sel.model}<br /><small class="muted">{sel.protocol} · {sel.buttons.length} buttons · confidence: {sel.confidence || '?'}</small></p>
-        <Field label="Device name"><Text value={devName} onInput={setDevName} maxLength={23} /></Field>
-        <p class="muted small">Point at the device and test the {powerBtn ? powerBtn.name : 'Power'} button first. If nothing happens, go back and try another preset for the same brand.</p>
-        {powerBtn && <button class="wide big" onClick={test}>▶ Test “{powerBtn.name}”</button>}
-        {progress !== null && <div class="progress"><div style={{ width: `${(progress / sel.buttons.length) * 100}%` }} /></div>}
-        <div class="actions">
-          <button onClick={() => setPick(-1)}>‹ Back</button>
-          <span class="grow" />
-          <button class="primary" disabled={progress !== null || !devName.trim()} onClick={addAll}>
-            Add {sel.buttons.length} buttons
-          </button>
-        </div>
+      <div class="group">
+        {cats.map((c) => (
+          <Row key={c} icon={deviceIcon(c)} title={c} sub={`${uniq(all.filter((p) => p.category === c).map((p) => p.brand)).length} brands`} chev onClick={() => setCat(c)} />
+        ))}
       </div>
     );
   }
-
+  if (!brand) {
+    return (
+      <>
+        {crumbs}
+        <div class="group">
+          {brands.map((b) => {
+            const n = all.filter((p) => p.category === cat && p.brand === b).length;
+            return <Row key={b} title={b} sub={`${n} model${n === 1 ? '' : 's'}`} chev onClick={() => setBrand(b)} />;
+          })}
+        </div>
+        <button class="link-btn accent" style={{ alignSelf: 'center' }} onClick={other}>Not listed? Try another method</button>
+      </>
+    );
+  }
   return (
-    <div>
-      <div class="row2">
-        <Field label="Category">
-          <Select value={cat} options={[['', 'All'], ...uniq(all.map((p) => p.category)).map((c) => [c, c])]} onChange={(v) => { setCat(v); setBrand(''); }} />
-        </Field>
-        <Field label="Brand">
-          <Select value={brand} options={[['', 'All'], ...uniq(all.filter((p) => !cat || p.category === cat).map((p) => p.brand)).map((b) => [b, b])]} onChange={setBrand} />
-        </Field>
-      </div>
-      <div class="list">
-        {list.map((p) => (
-          <button key={p.i} class="list-item" onClick={() => choose(p.i)}>
-            <b>{p.brand}</b> <span class="muted">{p.category}</span>
-            <small>{p.model} · {p.buttons.length} buttons{p.confidence ? ` · ${p.confidence}` : ''}</small>
-          </button>
+    <>
+      {crumbs}
+      <Banner kind="info">Point the box at the {cat.toLowerCase()}, then tap <b style={{ display: 'inline' }}>Test power</b> on each model until one works.</Banner>
+      <div class="stack" style={{ gap: '10px' }}>
+        {models.map((p) => (
+          <div key={p.i} class={'card tight preset-card' + (tested === p.i ? ' sel' : '')}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div class="rt">
+                <b>{p.model}</b>
+                <small class="num">{p.protocol} · {p.buttons.length} buttons</small>
+                <span style={{ marginTop: '6px' }}><Badge confidence={p.confidence} /></span>
+              </div>
+              <button class="btn btn-sm" onClick={() => test(p)}><Icon n="power" s={18} />Test power</button>
+            </div>
+            {tested === p.i && (
+              <div class="confirm">
+                <p style={{ fontSize: '14px', fontWeight: 600, display: 'flex', gap: '6px', alignItems: 'center' }}>
+                  <Icon n="check" s={18} w={2.2} />Power sent. Did the {cat.toLowerCase()} react?
+                </p>
+                <Field label="Save as"><Input value={devName} onInput={setDevName} maxLength={23} /></Field>
+                {progress !== null && <Progress pct={progress} label="Saving buttons" />}
+                <div class="two">
+                  <button class="btn btn-sm" disabled={progress !== null} onClick={() => test(p)}>Try again</button>
+                  <button class="btn btn-primary btn-sm" disabled={progress !== null || !devName.trim()} onClick={() => saveAll(p)}>Yes, save it</button>
+                </div>
+              </div>
+            )}
+          </div>
         ))}
       </div>
-    </div>
+      <button class="link-btn accent" style={{ alignSelf: 'center' }} onClick={other}>Not listed? Try another method</button>
+    </>
   );
 }
