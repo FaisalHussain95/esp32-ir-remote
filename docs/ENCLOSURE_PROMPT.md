@@ -55,7 +55,7 @@ Please design it **parametric** (Fusion 360, Onshape or OpenSCAD) so I can swap 
 - **Heat-set inserts:** M2 × 3 mm (outer Ø ~3.2 mm), bosses Ø 6 mm.
 
 ## Parameters to expose
-`board_variant (xiao|devkitc)`, `body_diameter`, `body_height`, `wall`, `led_count_rim (4)`, `led_tilt_deg (15)`,
+`body_diameter`, `body_height`, `wall`, `led_count_rim (4)`, `led_tilt_deg (15)`,
 `led_hole_d (5.15)`, `led_protrusion (0–1 mm)`, `top_led_mode (hole|window)`, `cap_d/h`,
 `pcb_d`, `holder_l/w/h`, `has_ir_receiver`, `mount (feet|keyhole|magnet)`, `fit_clearance`.
 
