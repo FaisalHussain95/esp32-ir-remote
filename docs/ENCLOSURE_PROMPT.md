@@ -4,7 +4,7 @@
 A small, lightweight puck that sits on a shelf or table, or mounts on a wall. It's a Wi-Fi universal IR remote:
 an ESP32-S3 board fires 5 infrared LEDs to control ACs and TVs anywhere in the room. It must work in
 **any orientation**: 4 LEDs around the rim plus 1 pointing at the ceiling, so IR also bounces off walls
-and the ceiling. It runs on a LiPo battery and is charged over USB-C.
+and the ceiling. It runs on an 18350 Li-ion cell and is charged over USB-C.
 
 Please design it **parametric** (Fusion 360, Onshape or OpenSCAD) so I can swap the board or battery size.
 
@@ -28,15 +28,15 @@ Please design it **parametric** (Fusion 360, Onshape or OpenSCAD) so I can swap 
 
 | Part | Default size | Notes |
 |---|---|---|
-| **Board**: Seeed XIAO ESP32-S3 Plus | 21 × 17.8 × ~3.5 mm (+ USB-C plug overhang) | Cradle with locating ribs. **USB-C opening** in the side wall, flush with the connector, sized for a standard USB-C cable overmold (≈ 12 × 7 mm). **Alt variant**: ESP32-S3-DevKitC-1 board (≈ 69 × 26 × 12 mm incl. headers), as a parameter switch |
+| **Board**: ESP32-C3 SuperMini | ≈ 22.5 × 18 × ~3.5 mm (+ its USB-C) | Mounted on the main PCB. Its own USB-C is for flashing only: it may stay inside, reachable after opening the case |
+| **Main PCB** (charger, latch, LED driver) | Round, ≈ Ø 50–60 mm × 1.6 mm, parts ≤ 13 mm high (capacitor) | 3 × M2 mounting holes. Carries the **charging USB-C**: **USB-C opening** in the side wall, flush with the connector, sized for a standard cable overmold (≈ 12 × 7 mm) |
 | **IR LEDs**: 5 × Vishay TSAL6400, 5 mm (T-1¾) | Body Ø 5.0 mm, flange Ø 5.8 mm, body length 8.7 mm | **4 on the rim at 90° to each other, each tilted 15° upward**; **1 on top, pointing straight up**. Holes Ø 5.1–5.2 mm so the domes poke through **flush to 1 mm proud**, with an internal shoulder for the flange so they can't be pushed in. A small slot behind each for the 2 leads |
 | **Top LED window** (option) | Ø 12–15 mm, 1.0 mm thick | Alternative to a through-hole on top: a recess for a **1 mm clear PETG disc** (printed separately) with the LED tip touching it from inside |
 | **Status LED**: WS2812B (5050) on a tiny PCB, or the board's onboard LED | 5 × 5 mm (+ PCB ~10 × 10 mm) | Needs a **light pipe or light window** visible from the front and top: e.g. a Ø 3 mm hole + printed clear light-pipe, or a 1 mm-thin clear section. Should read as a small glowing dot |
 | **Button**: 6 × 6 mm tactile switch (5–7 mm height) | 6 × 6 mm | Pressed through a **flexure button** printed into the shell (living-hinge cantilever) or a separate printed plunger; easy to find by touch, not pressed by accident when the puck is set down |
-| **LiPo battery** 1S | Default **50 × 34 × 6 mm** (≈ 1000–1200 mAh "503450"); parameters for 60 × 34 × 6 and 40 × 30 × 5 | Pocket with ~0.5 mm clearance per side and a soft retention rib or a strap slot; **no sharp edges** touching the cell; keep it away from the USB-C area; the wire exit goes toward the board |
+| **Battery**: Vapcell H16 18350 Li-ion in a holder | Cell Ø 18.4 × 35 mm; holder ≈ 22 × 42 × 21 mm (parameter: measure the holder bought) | Cylindrical pocket or holder cradle, **low and central**; a small gap for the NTC thermistor taped to the cell; no pressure on the cell; keep it away from the LED driver's heat |
 | **Capacitor** 1000 µF 6.3–10 V radial | Ø 10 × 13 mm (parameter) | Close to the LED driver; clip or pocket |
-| **LED driver board**: small perfboard (AO3400A MOSFET, 5 resistors) | ≈ 20 × 30 × 6 mm | Mounting with 2 × M2 screws or slide-in rails |
-| **Power switch module** (optional): Pololu Mini Pushbutton Power Switch LV #2808 | ≈ 15 × 10 × 3 mm (please verify) | Optional pocket; its button is the same tactile button above |
+| **Prototype boards** (stage 1, optional variant) | Adafruit bq24074 breakout ≈ 30 × 25 mm + perfboard ≈ 30 × 40 mm | Only for the perfboard prototype: slide-in rails or M2 screws |
 | **IR receiver** (optional, future): VS1838B / TSOP38238 | Head ≈ 6 × 7 × 4 mm (lens Ø ~4 mm) | A front-facing Ø 5 mm window near the status LED; can be a knock-out or a blanking plug |
 
 ## Internal layout guidance
@@ -56,8 +56,8 @@ Please design it **parametric** (Fusion 360, Onshape or OpenSCAD) so I can swap 
 
 ## Parameters to expose
 `board_variant (xiao|devkitc)`, `body_diameter`, `body_height`, `wall`, `led_count_rim (4)`, `led_tilt_deg (15)`,
-`led_hole_d (5.15)`, `led_protrusion (0–1 mm)`, `top_led_mode (hole|window)`, `battery_l/w/h`, `cap_d/h`,
-`driver_board_l/w/h`, `has_power_switch`, `has_ir_receiver`, `mount (feet|keyhole|magnet)`, `fit_clearance`.
+`led_hole_d (5.15)`, `led_protrusion (0–1 mm)`, `top_led_mode (hole|window)`, `cap_d/h`,
+`pcb_d`, `holder_l/w/h`, `has_ir_receiver`, `mount (feet|keyhole|magnet)`, `fit_clearance`.
 
 ## Nice to have
 - A printable **wall plate** that the puck clicks onto (twist-lock), with the IR window facing the room.

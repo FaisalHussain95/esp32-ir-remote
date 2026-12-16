@@ -113,25 +113,50 @@ puck that covers a whole room with IR. Nothing below is final; it is the plan be
 
 | Status | Item | Current choice |
 |---|---|---|
-| 🟡 deciding | Board | **Seeed XIAO ESP32-C3** (built-in LiPo charger, external antenna, 4 MB, no PSRAM, ~500 codes) or **XIAO ESP32-S3 Plus** (16 MB / 8 MB PSRAM, 1000 codes). C3 SuperMini only with an extra charger module |
-| ✅ chosen | Power-off method | **MOSFET soft-latch, fully off (0 µA)**: button powers on, a GPIO holds power, firmware releases it to turn off (Pololu Mini Pushbutton Power Switch LV #2808 or a DIY P-MOSFET latch) |
+| ✅ chosen | Board | **ESP32-C3 SuperMini** (ESP32-C3FH4, 4 MB, no PSRAM, ~500 codes). Needs a C3 build target; check its Wi-Fi range early (weak PCB antenna on some batches) |
+| ✅ chosen | Power-off method | **MOSFET soft-latch, fully off on battery**: button powers on, a GPIO holds power, firmware releases it to turn off. **USB plugged in forces it on** in hardware |
 | ✅ chosen | IR LEDs | **5 × Vishay TSAL6400** 940 nm: 4 around the rim at 90° (tilted 15° up) + 1 pointing at the ceiling for wall/ceiling bounce |
 | ✅ chosen | LED driver | **AO3400A** logic-level N-MOSFET (replaces the 2N2222A), one resistor per LED (~300 mA peak each), **1000 µF** low-ESR capacitor |
-| ✅ chosen | Battery | 1S LiPo, 1000–2000 mAh (e.g. 503450). USB-C powered when plugged in |
+| ✅ chosen | Battery | **Vapcell H16 INR18350**, 1600 mAh Li-ion (unprotected, so protection is on the PCB), in a holder |
+| ✅ chosen | Charger | **TI BQ24074** with power path, USB-C 5 V, **800 mA** charge (cell max 1120 mA), NTC on the cell |
+| ✅ chosen | Protection / 3.3 V | **DW01A + FS8205A** cell protection · **TLV75733P** 1 A LDO for the ESP32 |
 | ✅ chosen | Status LED | 1 × WS2812B RGB |
-| ✅ chosen | Button | 1 tactile button (BOOT/GPIO0 on dev boards) |
+| ✅ chosen | Button | 1 tactile button: powers on through the latch, then read by the firmware |
 | ⏳ later | IR receiver | VS1838B / TSOP38238, optional, for learning codes |
 
-Estimates still to confirm in testing: 10–15 m direct range, ~15 h of continuous Wi-Fi use on 1500 mAh, ≤ 70 g total.
+Estimates still to confirm in testing: 10–15 m direct range, ~16–40 h on per charge, ~5 µA when off, ≤ 70 g total.
+
+#### Power design
+
+Full specification: **[docs/hardware/POWER_SPEC.md](docs/hardware/POWER_SPEC.md)** (requirements, rails, charger and latch
+settings, pin map, power budget, BOM, test plan).
+
+```
+USB-C 5V ─► BQ24074 ─► SYS ─► latch ─► SYS_SW ─┬─► TLV75733P ─► 3V3 ─► ESP32-C3 SuperMini
+               │                               ├─► IR LED driver (5 × TSAL6400, 1000 µF)
+               └─► VBAT ◄─ DW01A/FS8205A ◄─ H16 └─► WS2812B
+```
+
+| Rail | Voltage | Live |
+|---|---|---|
+| VBUS | 5 V | When plugged in |
+| VBAT | 3.0–4.2 V | Always |
+| SYS | ~4.4 V on USB, battery voltage otherwise | Always |
+| SYS_SW | 3.3–4.4 V | When on (button, firmware HOLD, or USB) |
+| 3V3 | 3.3 V | When on |
+
+- **On battery:** the button turns it on, the firmware holds it on and turns it off when idle. Off draws only ~5 µA.
+- **On USB:** always on, in hardware; charges whether on or off; unplugging doesn't reset it.
 
 ### 2. Firmware for the puck
 
-- [ ] Power manager: hold the latch GPIO as early as possible at boot, release it to power off; idle auto-off
-  (off / 2 / 5 / 15 min); stay on while USB is plugged in (the battery only charges while the latch is on)
+- [ ] ESP32-C3 build target (4 MB partitions, no PSRAM, Wi-Fi setup over USB Serial/JTAG) next to the S3 one
+- [ ] Power manager: set HOLD at boot, release it to power off; idle auto-off (off / 2 / 5 / 15 min) on battery only;
+  USB present (BQ24074 PGOOD) disables auto-off; charging state from CHG
 - [ ] Fast boot: reuse the last Wi-Fi channel/BSSID so the web app is reachable a few seconds after pressing the button
 - [ ] Timers while off: sleep/off timers use the AC's own built-in timer command where the protocol has one
 - [ ] Keepalive: an open, focused web app tab keeps the box awake; "turning off in 30 s" warning
-- [ ] Battery level (ADC divider) shown in the top bar, low-battery warning
+- [ ] Battery level (1 MΩ divider on VBAT) in the top bar; warning at 3.4 V, power off at 3.3 V
 - [ ] Status LED: blue = connecting, **green = web app ready**, amber blink = setup network, white flash = IR sent, red = low battery
 - [ ] Button: short press = wake / extend, hold 5 s = forget Wi-Fi and open setup network, hold 15 s = factory reset (remotes kept)
 - [ ] Carrier duty 33 % option for the multi-LED driver
@@ -139,9 +164,10 @@ Estimates still to confirm in testing: 10–15 m direct range, ~15 h of continuo
 
 ### 3. PCB design
 
-- [ ] Schematic: LED driver (AO3400A, 5 LEDs, resistors, 1000 µF), WS2812B, button, battery divider, MOSFET power latch
-- [ ] Stage 1: hand-wired perfboard driver board (~20 × 30 mm) to validate range and current
-- [ ] Stage 2: small round KiCad PCB that fits the puck, with the XIAO soldered on and the rim LEDs on short leads
+- [x] Power specification: [docs/hardware/POWER_SPEC.md](docs/hardware/POWER_SPEC.md)
+- [ ] Schematic: USB-C, BQ24074, DW01A/FS8205A, latch, LDO, LED driver (AO3400A, 5 LEDs, 8.2 Ω, 1000 µF), WS2812B, button, dividers
+- [ ] Stage 1: perfboard with the Adafruit bq24074 breakout, hand-wired latch and LED driver, to validate range, current and power behaviour
+- [ ] Stage 2: small round KiCad PCB that fits the puck (assembled), with the SuperMini soldered on and the rim LEDs on short leads
 - [ ] Range and bounce test results across a real room, then tune resistor values
 
 ### 4. 3D enclosure
